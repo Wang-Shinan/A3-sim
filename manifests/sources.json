@@ -1,0 +1,14 @@
+{
+  "reki": {
+    "url": "https://github.com/kyutai-labs/reki",
+    "revision": "b2a3393667f3240e9fad4af1bf302a2c08476193",
+    "path": "vendor/reki",
+    "semantic_modifications_from_upstream": false
+  },
+  "a3": {
+    "url": "https://github.com/Eter0109/a3_dual_arm_sim",
+    "revision": "08ebe8cb370856051d0b32b07e691cc9b056716b",
+    "path": "vendor/a3"
+  },
+  "source_handoff_sha256": "ae42278d19e263bcb26a25defa21351fd56b1ce36b27a8c58eba4c85e43e7dbd"
+}

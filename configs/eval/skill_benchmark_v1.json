@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "suite_id": "a3_skill_benchmark_v1",
+  "status": "registered_not_runnable",
+  "scope": "仅登记任务定义并建立空榜；不执行模型、不运行评测、不训练。",
+  "environment": {
+    "family": "a3_dual_arm_sim",
+    "task": "2x5",
+    "profiles": ["basic", "medium"],
+    "source_column": 1,
+    "initial_cookie_total": 80,
+    "final_target_count": 10,
+    "final_source_count": 70,
+    "control_hz": 20,
+    "episode_step_cap": 1600,
+    "stable_hold_steps": 20,
+    "policy_inputs": ["front_rgb", "left_wrist_rgb", "right_wrist_rgb", "joint_state", "task_instruction"],
+    "ground_truth_usage": "Initialization and scoring only; never policy input.",
+    "runtime": "Existing NVIDIA H20 EGL runtime; no simulator launched by registration."
+  },
+  "comparability": {
+    "separate_by": ["task_id", "profile", "fixture_manifest_sha256", "scoring_revision", "scene_seed_set", "policy_noise_seed_set"],
+    "require_model_identity": true,
+    "rank_only_complete_protocol_matched_runs": true,
+    "historical_whole_episode_results_are_not_stage_scores": true,
+    "unmeasured_value": null,
+    "no_composite_score": true,
+    "seed_status": "not_registered",
+    "scene_seeds": [],
+    "policy_noise_seeds": []
+  },
+  "tasks": [
+    {
+      "task_id": "localization_alignment",
+      "name": "定位与对齐",
+      "start_state": "新随机布局；夹爪张开，从固定且无碰撞的接近姿态开始。",
+      "instruction": "接近并对齐来源列 1 中的五块饼干，准备夹取。",
+      "stop": "首次发出闭合夹爪指令、安全违规或步数用尽时结束。测试器在执行闭合前截停，使用闭合前最后一个张爪状态评分。",
+      "primary_metric": "首次发出闭合指令时，张爪姿态同时进入正确目标的可夹取位置及方向范围的比例；未发出闭合指令就超时记为失败。",
+      "secondary_metrics": ["gripper_landing_position_error_m", "gripper_orientation_error_rad", "alignment_steps"],
+      "thresholds": {"position_tolerance_m": null, "orientation_tolerance_rad": null, "gripper_closure_detection": null},
+      "fixture_status": "pending_implementation",
+      "fixture_manifest_sha256": null,
+      "scorer_status": "pending_calibration",
+      "scoring_revision": null,
+      "runnable": false
+    },
+    {
+      "task_id": "grasp_lift_transport",
+      "name": "夹取与搬运",
+      "start_state": "从已验证的正确对齐状态开始，夹爪张开，五块指定饼干位于可夹取区域；保存完整仿真状态及策略历史的初始化方式。",
+      "instruction": "夹住指定的五块饼干，抬起并搬运到目标盒上方固定的释放前姿态。",
+      "stop": "到达释放前姿态、夹持丢失、安全违规或步数用尽时结束。",
+      "primary_metric": "持续保持有效夹持，并将恰好五块指定饼干搬运到释放前姿态的比例。",
+      "secondary_metrics": ["lift_success", "retained_cookie_count", "transport_steps"],
+      "thresholds": {"lift_height_m": null, "grasp_stability_steps": null, "pre_release_pose_tolerance_m": null},
+      "fixture_status": "pending_implementation",
+      "fixture_manifest_sha256": null,
+      "scorer_status": "pending_calibration",
+      "scoring_revision": null,
+      "runnable": false
+    },
+    {
+      "task_id": "failure_recovery",
+      "name": "失败恢复",
+      "start_state": "分别建立夹空、偏夹和滑落的可复现失败初态；记录饼干身份、位置、接触、机器人状态及剩余预算。",
+      "instruction": "从当前失败状态恢复，将目标盒中的饼干数量完成到恰好十块。",
+      "stop": "目标盒十块、来源盒七十块，松爪并连续稳定二十步时成功结束；安全违规或步数用尽时失败结束。",
+      "primary_metric": "从各类登记失败初态出发的严格任务完成率；夹空、偏夹、滑落分别报告，不混成单一成绩。",
+      "secondary_metrics": ["recovery_steps", "additional_grasp_attempts", "final_target_count", "safety_failures"],
+      "thresholds": {"grasp_attempt_detection": null},
+      "fixture_status": "pending_implementation",
+      "fixture_manifest_sha256": null,
+      "scorer_status": "pending_calibration",
+      "scoring_revision": null,
+      "runnable": false
+    },
+    {
+      "task_id": "quantity_correction",
+      "name": "数量纠错",
+      "start_state": "分别建立目标盒/来源盒数量为 5/75 和 11/69 的固定初态；八十块饼干全部有记录且物理状态已稳定。",
+      "instruction": "让目标盒内恰好有十块饼干。少了就补放，多了就把多余部分取回来源盒。",
+      "stop": "目标盒十块、来源盒七十块，松爪并连续稳定二十步时成功结束；安全违规或步数用尽时失败结束。",
+      "primary_metric": "严格数量纠错成功率；少放和多放两类初态分别报告。",
+      "secondary_metrics": ["final_absolute_count_error", "correction_steps", "safety_failures"],
+      "thresholds": {},
+      "fixture_status": "pending_implementation",
+      "fixture_manifest_sha256": null,
+      "scorer_status": "pending_calibration",
+      "scoring_revision": null,
+      "runnable": false
+    }
+  ],
+  "models": [
+    {"model_id": "reki_base_20k", "name": "原始 REKI 基座", "artifact": "/workspace/a3_dual_arm_sim/parallel_20k_20261028/runs/reki-public100-s2024/model/checkpoint-20000", "identity_kind": "model_weight_sha256", "sha256": "dcd252adec492f5673cb6109241011cbecf40d8485d2445f66fd96b681256640"},
+    {"model_id": "ppo_lora_200k", "name": "PPO + LoRA / 200k", "artifact": "/workspace/roboloop/storage/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/runs/ppo-fleet-lora-resume-r1-s20261107/ppo/seed20261107/final_policy.json", "identity_kind": "policy_bundle_sha256", "sha256": "469a28397fcc53bdaff005ddc9e69ebdcc12f4f3f893fba8e11b057286f2e09e"},
+    {"model_id": "ppo_lora_success_only_5k", "name": "PPO / 5k，LoRA 成功筛选", "artifact": "/workspace/roboloop/storage/rl/ppo_fleet_lora_success_only_5k_r2_20261109/runs/ppo-lora-success-only-5k-s20261107/ppo/seed20261107/final_policy.json", "identity_kind": "policy_bundle_sha256", "sha256": "220e7a0065355d2f8dc519ef1e44ac13fbcb4abfde9df1ee0ec9e19054fa092d"}
+  ],
+  "results": []
+}

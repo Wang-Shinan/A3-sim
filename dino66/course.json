@@ -1,0 +1,24 @@
+{
+  "job": "local-local-bcdepth-66000-20261218T034055Z-8897bznc",
+  "step": 66000,
+  "round": 3,
+  "verified": 140,
+  "total": {
+    "completed": 140,
+    "expected": 140,
+    "successes": 50
+  },
+  "paired": {
+    "both": 33,
+    "baseline_only": 7,
+    "candidate_only": 17,
+    "neither": 83,
+    "base_successes": 40,
+    "candidate_successes": 50
+  },
+  "model_sha256": "2d61fc3f151b735ca6f0a04069a0d4473c9bc57af136be4d8ee130a8386f565d",
+  "train_complete_sha256": "df8c7f3f65601aafe168dbd9cbd48781317ac818d8e68429c3252c393af52e65",
+  "paired_sha256": "86bdd177c8b4409f04ce38b22949dd45c4970bf761071b509221f8a1428569a1",
+  "report_sha256": "c8f6b0e2f8ad2e4e8cfa3452ee846a0f6735ef05ac7b4d3665b14dbcda565cc1",
+  "published_utc": "2026-12-18T12:11:50.620121+00:00"
+}

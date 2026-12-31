@@ -1,0 +1,9 @@
+# Development only. Register a new held-out set before the next final comparison.
+task: 2x5
+profile: basic
+source_column: 1
+control_hz: 20
+max_steps: 1600
+success_hold_steps: 20
+compile: false
+seeds: [37010, 37011, 37012]

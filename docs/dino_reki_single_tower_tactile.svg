@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1210" viewBox="0 0 1600 1210"
+     role="img" aria-labelledby="title description">
+  <title id="title">DINOv3 × REKI：带触觉反馈的 A3 单视觉塔 VLA</title>
+  <desc id="description">目标架构。DINOv3 处理相机图像，Qwen 与 REKI 生成每秒一个名义动作块。同步的腕部力与力矩、指尖触力和执行器力在块首作为动作专家条件，并在块内每个控制步由反馈头读取、修正动作。空间读出分别估计件数、坐标和有效性。</desc>
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK', sans-serif; fill: #18343b; }
+      .hero { font-size: 59px; font-weight: 700; letter-spacing: -2px; }
+      .subhero { font-size: 23px; }
+      .label { font-size: 15px; font-weight: 700; letter-spacing: 1.3px; }
+      .section { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+      .title { font-size: 29px; font-weight: 700; }
+      .small-title { font-size: 22px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .detail { font-size: 16px; }
+      .fine { font-size: 14px; }
+      .muted { fill: #466069; }
+      .teal { fill: #126c5c; }
+      .amber { fill: #914819; }
+      .touch { fill: #913b3d; }
+      .on-dark { fill: #f7f9f7; }
+      .on-dark-muted { fill: #d0e5ee; }
+      .line, .spatial-line, .touch-line { fill: none; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+      .line { stroke: #406878; }
+      .spatial-line { stroke: #ac622d; }
+      .touch-line { stroke: #ae5151; }
+      .future { stroke-dasharray: 7 7; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" viewBox="0 0 12 12"
+            refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#406878"/>
+    </marker>
+    <marker id="space-arrow" markerWidth="12" markerHeight="12" viewBox="0 0 12 12"
+            refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#ac622d"/>
+    </marker>
+    <marker id="touch-arrow" markerWidth="12" markerHeight="12" viewBox="0 0 12 12"
+            refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#ae5151"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1210" fill="#f6f7f2"/>
+  <path d="M60 175 H1540 M60 1149 H1540" stroke="#cad7d1"/>
+  <rect x="62" y="45" width="16" height="16" rx="4" fill="#17836d"/>
+  <text x="90" y="59" class="label teal">A3 / 2×5 饼干搬运</text>
+  <text x="58" y="120" class="hero">DINOv3 × REKI</text>
+  <text x="62" y="153" class="subhero muted">单视觉塔 VLA · 空间感知与触觉反馈</text>
+  <rect x="1154" y="59" width="386" height="79" rx="13" fill="#e5efe9" stroke="#c5d9ce"/>
+  <text x="1178" y="91" class="section teal">目标架构 / 尚未联合训练</text>
+  <text x="1178" y="118" class="detail muted">RGB 只走 DINOv3；触觉走数值编码</text>
+
+  <text x="60" y="204" class="section muted">01 / 图像输入</text>
+  <text x="294" y="204" class="section teal">02 / 单塔编码与图文融合</text>
+  <text x="1024" y="204" class="section muted">03 / REKI 动作生成</text>
+  <text x="1331" y="204" class="section touch">04 / 力与触觉</text>
+
+  <g aria-label="推理路径">
+    <path class="line" marker-end="url(#arrow)" d="M261 386 H285"/>
+    <path class="line" marker-end="url(#arrow)" d="M512 386 H539"/>
+    <path class="line" marker-end="url(#arrow)" d="M711 386 H739"/>
+    <path class="line" marker-end="url(#arrow)" d="M974 386 H1015"/>
+    <path class="line" marker-end="url(#arrow)" d="M861 270 V291"/>
+    <path class="line" marker-end="url(#arrow)" d="M1156 270 V291"/>
+    <path class="line" marker-end="url(#arrow)" d="M1156 532 V551"/>
+    <path class="line" marker-end="url(#arrow)" d="M1156 663 V709"/>
+    <text x="1171" y="693" class="detail muted">取该段当前一步</text>
+    <path class="line" marker-end="url(#arrow)" d="M1282 843 V880"/>
+    <path class="spatial-line" marker-end="url(#space-arrow)" d="M403 475 V545"/>
+    <text x="420" y="519" class="detail amber">直接读二维 patch 网格</text>
+    <path class="spatial-line future" marker-end="url(#space-arrow)" d="M754 627 H993 V436 H1015"/>
+    <text x="777" y="610" class="detail amber">后续：预测空间条件</text>
+    <path class="touch-line" marker-end="url(#touch-arrow)" d="M1436 317 V335"/>
+    <path class="touch-line" marker-end="url(#touch-arrow)" d="M1331 386 H1297"/>
+    <text x="1310" y="370" text-anchor="middle" class="fine touch">块首</text>
+    <path class="touch-line" marker-end="url(#touch-arrow)" d="M1436 475 V709"/>
+    <text x="1420" y="602" text-anchor="end" class="detail touch">每 50 ms 更新</text>
+    <path class="touch-line" marker-end="url(#touch-arrow)" d="M1540 923 H1563 V271 H1549"/>
+    <text x="1584" y="647" transform="rotate(-90 1584 647)" class="fine touch">执行后的下一步传感观测</text>
+  </g>
+
+  <g aria-label="视觉与语言">
+    <rect x="60" y="319" width="201" height="136" rx="15" fill="#fff" stroke="#c4d4ce"/>
+    <text x="81" y="359" class="title">三路 RGB</text>
+    <text x="82" y="394" class="body">正面 / 左腕 / 右腕</text>
+    <text x="82" y="427" class="detail muted">原 A3 的相机输入</text>
+
+    <rect x="294" y="300" width="218" height="174" rx="15" fill="#def1e8" stroke="#80ad9c"/>
+    <rect x="466" y="325" width="10" height="10" rx="2" fill="#168572"/>
+    <rect x="480" y="325" width="10" height="10" rx="2" fill="#459e8d"/>
+    <rect x="466" y="339" width="10" height="10" rx="2" fill="#459e8d"/>
+    <rect x="480" y="339" width="10" height="10" rx="2" fill="#8abbad"/>
+    <text x="315" y="348" class="title teal">DINOv3</text>
+    <text x="315" y="386" class="body">唯一视觉塔 · ViT-S/16</text>
+    <text x="315" y="426" class="detail muted">每路保留二维 patch 网格</text>
+
+    <rect x="548" y="319" width="163" height="136" rx="15" fill="#fff" stroke="#a9c5ba"/>
+    <text x="566" y="356" class="small-title teal">可训练视觉桥</text>
+    <text x="567" y="393" class="detail">投影 / 网格对齐</text>
+    <text x="567" y="426" class="detail muted">保留相机角色</text>
+
+    <rect x="748" y="220" width="226" height="50" rx="12" fill="#fff" stroke="#c4d4ce"/>
+    <text x="768" y="252" class="body">任务指令</text>
+    <text x="953" y="252" text-anchor="end" class="detail muted">文本 tokens</text>
+    <rect x="748" y="300" width="226" height="174" rx="15" fill="#edf3f8" stroke="#acbfce"/>
+    <text x="770" y="348" class="title">Qwen3.5-2B</text>
+    <text x="770" y="386" class="body">语言骨干 · 图文融合</text>
+    <text x="770" y="426" class="detail muted">输出图文上下文 tokens</text>
+  </g>
+
+  <g aria-label="REKI 动作块">
+    <rect x="1024" y="220" width="264" height="50" rx="12" fill="#fff" stroke="#c4d4ce"/>
+    <text x="1045" y="252" class="body">左臂状态 8D</text>
+    <text x="1267" y="252" text-anchor="end" class="detail muted">7 关节 + 夹爪</text>
+    <rect x="1024" y="300" width="264" height="231" rx="15" fill="#214354"/>
+    <text x="1045" y="340" class="title on-dark">REKI 动作专家</text>
+    <text x="1045" y="371" class="body on-dark">Flow Matching · 10 步去噪</text>
+    <text x="1045" y="398" class="detail on-dark-muted">图文上下文 → 交叉注意力</text>
+    <text x="1045" y="425" class="detail on-dark-muted">状态 + 触觉摘要 + 流时间 t</text>
+    <text x="1045" y="449" class="detail on-dark-muted">→ AdaRMSNorm</text>
+    <rect x="1044" y="465" width="224" height="49" rx="7" fill="#315467"/>
+    <text x="1055" y="485" class="fine on-dark">Register 记忆 · 每帧 32 个</text>
+    <text x="1055" y="504" class="fine on-dark-muted">历史 2 帧 + 当前帧，k = 3</text>
+
+    <rect x="1024" y="560" width="264" height="103" rx="15" fill="#e4eef3" stroke="#acbfce"/>
+    <text x="1046" y="603" class="small-title">名义动作块</text>
+    <text x="1265" y="605" text-anchor="end" font-size="28" font-weight="700">20 × 8</text>
+    <text x="1046" y="637" class="detail muted">每秒一段 · 左臂关节和夹爪</text>
+  </g>
+
+  <g aria-label="空间感知保持独立">
+    <rect x="294" y="554" width="460" height="159" rx="15" fill="#fbecdc" stroke="#d5aa82"/>
+    <text x="318" y="594" class="title amber">空间感知头</text>
+    <path d="M318 612 H730 M421 627 V685 M570 627 V685" stroke="#dcc1a9"/>
+    <text x="318" y="651" class="small-title amber">件数</text>
+    <text x="318" y="682" class="detail muted">盒里几块</text>
+    <text x="441" y="651" class="small-title amber">盒内 XY</text>
+    <text x="441" y="682" class="detail muted">每块的毫米坐标</text>
+    <text x="590" y="651" class="small-title amber">有效性</text>
+    <text x="590" y="682" class="detail muted">计数 / 定位分开</text>
+
+    <path d="M294 775 H924" stroke="#cad7d1"/>
+    <text x="294" y="814" class="section muted">视觉判断结果，触觉响应接触</text>
+    <text x="294" y="850" class="body muted">视觉负责计数与对齐；触觉用于夹持、释放和异常接触。</text>
+    <text x="294" y="883" class="detail muted">真机只用可获得的传感通道；缺失读数不等同于零力。</text>
+  </g>
+
+  <g aria-label="力与触觉输入及 20 Hz 闭环反馈">
+    <rect x="1331" y="220" width="209" height="97" rx="12" fill="#fff" stroke="#d9b5b3"/>
+    <text x="1350" y="248" class="small-title touch">力 / 触觉 18D</text>
+    <text x="1350" y="274" class="fine muted">双腕力和力矩 12D</text>
+    <text x="1350" y="299" class="fine muted">指尖触力 4D · 执行器力 2D</text>
+    <rect x="1331" y="344" width="209" height="130" rx="15" fill="#f7e8e6" stroke="#cc9997"/>
+    <text x="1350" y="381" class="small-title touch">短时触觉编码</text>
+    <text x="1350" y="414" class="detail muted">当前和过去采样</text>
+    <text x="1350" y="446" class="detail muted">归一化 + 有效性掩码</text>
+
+    <rect x="1024" y="718" width="516" height="125" rx="15" fill="#f7e8e6" stroke="#cc9997"/>
+    <text x="1047" y="756" class="title touch">20 Hz 接触反馈头</text>
+    <rect x="1427" y="735" width="90" height="29" rx="10" fill="#edd5d2"/>
+    <text x="1472" y="755" text-anchor="middle" class="fine touch">块内每步</text>
+    <text x="1048" y="789" class="body">当前名义动作 + 左臂状态 + 最新触觉</text>
+    <text x="1048" y="817" class="detail muted">输出限幅残差，修正关节或夹爪目标</text>
+    <rect x="1024" y="889" width="516" height="69" rx="15" fill="#e4eef3" stroke="#acbfce"/>
+    <text x="1048" y="931" class="small-title">A3 执行</text>
+    <text x="1517" y="931" text-anchor="end" class="detail muted">每 50 ms 下发 8D 绝对关节 / 夹爪目标</text>
+  </g>
+
+  <g aria-label="训练专用，不把教师或真值作为部署输入">
+    <rect x="60" y="1000" width="1480" height="127" rx="15" fill="#ebf0ec" stroke="#cad7d1"/>
+    <text x="85" y="1031" class="label teal">只在训练时使用</text>
+    <path d="M550 1050 V1110 M1040 1050 V1110" stroke="#c8d7d0"/>
+    <text x="85" y="1073" class="small-title">原 REKI 视觉塔</text>
+    <text x="85" y="1104" class="detail muted">可选对齐教师 → 同帧指导视觉桥</text>
+    <text x="578" y="1073" class="small-title">同批示范及同步力 / 触觉</text>
+    <text x="578" y="1104" class="detail muted">保留 REKI 数据格式；补充接触恢复示范</text>
+    <text x="1067" y="1073" class="small-title">空间 / 接触标签</text>
+    <text x="1067" y="1104" class="detail muted">仅用于监督和验收，不作部署输入</text>
+  </g>
+
+  <path class="line" d="M62 1180 H99" marker-end="url(#arrow)"/>
+  <text x="111" y="1186" class="detail muted">动作主线</text>
+  <path class="touch-line" d="M235 1180 H272" marker-end="url(#touch-arrow)"/>
+  <text x="284" y="1186" class="detail touch">触觉通路</text>
+  <path class="spatial-line future" d="M410 1180 H447" marker-end="url(#space-arrow)"/>
+  <text x="459" y="1186" class="detail amber">后续空间条件</text>
+  <text x="1539" y="1186" text-anchor="end" class="detail muted">A3 架构示意 · 未包含 STOP 决策</text>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "step2000": {
+    "model": "REKI",
+    "step": 2000,
+    "sha256": "006be5725078d1475b9e0345f59078a73033e7f25caeeff0d97a72c92457942b",
+    "permanent": true,
+    "origin": "historical A3 fine-tune; optimizer states are separate",
+    "release_tag": "reki-a3-step2000"
+  },
+  "step4000": {
+    "model": "REKI",
+    "step": 4000,
+    "sha256": "f82f98033218cc5ea20a665c3a762314c3ca4f351a62066c25f6ecc8d7af8202",
+    "permanent": true,
+    "origin": "historical A3 fine-tune; optimizer states are separate",
+    "release_tag": null
+  },
+  "step6000": {
+    "model": "REKI",
+    "step": 6000,
+    "sha256": "12541192f960d0fd8cbd710f555086edcc6ba3f42766e07e06d63a5d040d1df6",
+    "permanent": true,
+    "origin": "historical A3 fine-tune; optimizer states are separate",
+    "release_tag": null
+  }
+}

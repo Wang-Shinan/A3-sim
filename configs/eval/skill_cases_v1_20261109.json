@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "suite_id": "a3_skill_cases_v1_20261109",
+  "scope": "开发案例库：从已检查的成功/失败轨迹选取，不是未见测试集，不用于宣称泛化成功率。",
+  "model_execution": false,
+  "model_scores": [],
+  "profile": "medium",
+  "frozen_source": "/workspace/roboloop/storage/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/source",
+  "source_manifest": "/workspace/roboloop/storage/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/manifest.json",
+  "source_manifest_sha256": "eda4c56f08f9c561591df0a0b5f5cecee049c42a654e671cb3738e9430744981",
+  "frozen_files": {
+    "vendor/a3/src/a3_dual_arm_sim/sim/env.py": "7f177d3790bd688e157c763030dfd93046ab271928ca52da0ce450feafd6dad5",
+    "vendor/a3/src/a3_dual_arm_sim/sim/egl_context.py": "18eaf4743ded7168caea1cf8ef8236503908fd289a11c90d0f03de0b6b3f42a4",
+    "vendor/a3/src/a3_dual_arm_sim/tasks/cookie_transfer.py": "f237b76615e6bc4c6597c5d56516d3815620078638e96dc55d382394dfbf3617",
+    "vendor/a3/src/a3_dual_arm_sim/sim/object_builder.py": "4f52d0b9f19ca58c37277ad85ffaa11c76f511f1b31b5d05f017005f9d8f746f",
+    "vendor/a3/src/a3_dual_arm_sim/workflows/episode_execution.py": "35600f705e8e0119ede0c653a0bcfc4a265096702515f381821a89c654d841e4",
+    "vendor/a3/configs/cookie_batch.yaml": "62f6c8638955c84761b8f3c6ef6198ecb448aafb839f72103844f4a154812df9"
+  },
+  "rendering": {
+    "backend": "egl",
+    "vendor": "NVIDIA Corporation",
+    "renderer": "NVIDIA H20/PCIe/SSE2",
+    "driver": "535.216.01",
+    "cameras": [
+      "front",
+      "left_wrist",
+      "right_wrist"
+    ],
+    "image_shape": [
+      256,
+      256,
+      3
+    ],
+    "control_hz": 20,
+    "gpu_uuid": "GPU-00000000-0000-0000-0000-d00f94dbf62d"
+  },
+  "validation": {
+    "replay_state": "float32 observation state bitwise equal at every step",
+    "replay_action": "applied_action absolute tolerance 1e-12",
+    "replay_counts": "target/source/hold/safety match every step",
+    "replay_rgb": "bitwise equal at extracted control frames",
+    "restore": "MuJoCo integration state + task bookkeeping + model/reset recipe; verify rendered RGB",
+    "variants": "Color changes no physics; size rebuilds visual and collision geometry; no historical score inheritance."
+  },
+  "scoring": {
+    "native_revision": "frozen_prior_eval_exact_slots_released_20_step_hold",
+    "stage_localization": "pending geometric tolerance calibration",
+    "stage_grasp": "pending phase annotation and calibration",
+    "challenge_budget_steps": 1600,
+    "policy_history": "cold reset from fixture, same for every model",
+    "success": "Use frozen environment native strict completion, no safety; target=10, source=70.",
+    "reset_success_hold_on_new_challenge": true,
+    "aggregation": "Per task, per variant, paired case counts; no composite score; no result yet."
+  },
+  "sources": [
+    {
+      "source_id": "success",
+      "result_path": "/workspace/roboloop/storage/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/runs/ppo-fleet-lora-resume-r1-s20261107/frozen_control/final/episodes/41003/result.json",
+      "result_sha256": "c248f2a199203615e940cd122bc7ce97dd627bcb7bf6a6f80ff1d7774b4e98af",
+      "capture_path": "/workspace/roboloop/storage-qwen3.5/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/runs/ppo-fleet-lora-resume-r1-s20261107/frozen_control/final/trajectories/41003_e8a830acc51a41c098a6852797259076",
+      "manifest_sha256": "dc781219c2d8eb36aae60bbadc4495b1ec9822d04a9fd4aa87f0c07985b40674",
+      "source_outcome": {
+        "strict_success": true,
+        "target": 10,
+        "source": 70
+      },
+      "scene_seed": 41003,
+      "steps": 436,
+      "policy_sha256": "1869607ecb72ad0f28d6956fd17f11b5c7a9315e3db7cc56b45c39faeeac35cf"
+    },
+    {
+      "source_id": "failure",
+      "result_path": "/workspace/roboloop/storage/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/runs/ppo-fleet-lora-resume-r1-s20261107/ppo/seed20261107/final/episodes/41003/result.json",
+      "result_sha256": "195da78f2e29f8eab087401f83b45bac22af8b1ae1420c6e0bf1413bad901fe2",
+      "capture_path": "/workspace/roboloop/storage-qwen3.5/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/runs/ppo-fleet-lora-resume-r1-s20261107/ppo/seed20261107/final/trajectories/41003_7c734c8540654f7285a46f9470feeef4",
+      "manifest_sha256": "fb75184cfac9b659aa1a99e852294d2c465158c71d2705f37a6ec4ac7db06a63",
+      "source_outcome": {
+        "strict_success": false,
+        "target": 0,
+        "source": 80
+      },
+      "scene_seed": 41003,
+      "steps": 1600,
+      "policy_sha256": "469a28397fcc53bdaff005ddc9e69ebdcc12f4f3f893fba8e11b057286f2e09e"
+    },
+    {
+      "source_id": "underfill",
+      "result_path": "/workspace/roboloop/storage/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/runs/ppo-fleet-lora-resume-r1-s20261107/frozen_control/final/episodes/41005/result.json",
+      "result_sha256": "3d6cc153fbfcf40c3cb93765adc9ff93369051de5a655a65ec2fd26c3e55e68e",
+      "capture_path": "/workspace/roboloop/storage-qwen3.5/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/runs/ppo-fleet-lora-resume-r1-s20261107/frozen_control/final/trajectories/41005_0a915b864cdb41d18f377d67d8d76ed2",
+      "manifest_sha256": "dbc7df36d08ff450ce827a683dd22f22902acfa6d0335d5a8365dd9b9a33b43f",
+      "source_outcome": {
+        "strict_success": false,
+        "target": 5,
+        "source": 75
+      },
+      "scene_seed": 41005,
+      "steps": 1600,
+      "policy_sha256": "1869607ecb72ad0f28d6956fd17f11b5c7a9315e3db7cc56b45c39faeeac35cf"
+    },
+    {
+      "source_id": "overfill",
+      "result_path": "/workspace/roboloop/storage/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/runs/ppo-fleet-lora-resume-r1-s20261107/frozen_control/final/episodes/41019/result.json",
+      "result_sha256": "63c76b547731f95ea5318ced60d8a6edd307ebb294815216f3d7bff2ea9a5acb",
+      "capture_path": "/workspace/roboloop/storage-qwen3.5/rl/ppo_fleet_lora_independent_dual_resume_v2_20261108/runs/ppo-fleet-lora-resume-r1-s20261107/frozen_control/final/trajectories/41019_f027c361173d47b784de5e10abb47ad6",
+      "manifest_sha256": "19cbeb1c2142c7ab949ebfd0abd09eceda26e07ac8ff898aaac73f44dcfeae85",
+      "source_outcome": {
+        "strict_success": false,
+        "target": 11,
+        "source": 69
+      },
+      "scene_seed": 41019,
+      "steps": 1600,
+      "policy_sha256": "1869607ecb72ad0f28d6956fd17f11b5c7a9315e3db7cc56b45c39faeeac35cf"
+    }
+  ],
+  "fixtures": [
+    {
+      "case_id": "approach_control",
+      "source_id": "success",
+      "step": 0,
+      "task": "localization_alignment",
+      "role": "challenge",
+      "label": "成功轨迹的原始接近初态",
+      "variant": {
+        "kind": "control"
+      }
+    },
+    {
+      "case_id": "grasp_candidate",
+      "source_id": "success",
+      "step": 100,
+      "task": "grasp_lift_transport",
+      "role": "candidate_needs_phase_annotation",
+      "label": "成功轨迹第 100 步候选；尚不认定为正确夹取初态",
+      "variant": {
+        "kind": "control"
+      }
+    },
+    {
+      "case_id": "success_scorer_control",
+      "source_id": "success",
+      "step": 436,
+      "task": "native_completion",
+      "role": "positive_scorer_control_not_model_challenge",
+      "label": "10/70 严格成功状态，仅作评分正对照",
+      "variant": {
+        "kind": "control"
+      }
+    },
+    {
+      "case_id": "failure_recovery",
+      "source_id": "failure",
+      "step": 1600,
+      "task": "failure_recovery",
+      "role": "challenge",
+      "label": "失败轨迹终态 0/80；不擅自标注夹空或滑落",
+      "variant": {
+        "kind": "control"
+      }
+    },
+    {
+      "case_id": "quantity_underfill",
+      "source_id": "underfill",
+      "step": 1600,
+      "task": "quantity_correction",
+      "role": "challenge",
+      "label": "真实少放初态 5/75",
+      "variant": {
+        "kind": "control"
+      }
+    },
+    {
+      "case_id": "quantity_overfill",
+      "source_id": "overfill",
+      "step": 1600,
+      "task": "quantity_correction",
+      "role": "challenge",
+      "label": "真实多放初态 11/69",
+      "variant": {
+        "kind": "control"
+      }
+    },
+    {
+      "case_id": "color_cocoa",
+      "source_id": "success",
+      "step": 0,
+      "task": "color_replacement",
+      "role": "challenge",
+      "label": "仅饼干颜色替换：cocoa",
+      "variant": {
+        "kind": "color",
+        "color": "cocoa",
+        "rgba": [
+          0.38,
+          0.18,
+          0.08,
+          1.0
+        ]
+      }
+    },
+    {
+      "case_id": "color_matcha",
+      "source_id": "success",
+      "step": 0,
+      "task": "color_replacement",
+      "role": "challenge",
+      "label": "仅饼干颜色替换：matcha",
+      "variant": {
+        "kind": "color",
+        "color": "matcha",
+        "rgba": [
+          0.4,
+          0.6,
+          0.2,
+          1.0
+        ]
+      }
+    },
+    {
+      "case_id": "color_berry",
+      "source_id": "success",
+      "step": 0,
+      "task": "color_replacement",
+      "role": "challenge",
+      "label": "仅饼干颜色替换：berry",
+      "variant": {
+        "kind": "color",
+        "color": "berry",
+        "rgba": [
+          0.78,
+          0.3,
+          0.38,
+          1.0
+        ]
+      }
+    },
+    {
+      "case_id": "size_thin",
+      "source_id": "success",
+      "step": 0,
+      "task": "thickness_replacement",
+      "role": "challenge",
+      "label": "仅饼干厚度变化：0.85 倍",
+      "variant": {
+        "kind": "thickness",
+        "axis": 1,
+        "factor": 0.85,
+        "fixed": [
+          "width",
+          "height",
+          "mass",
+          "friction",
+          "layout_grid",
+          "cameras",
+          "colors"
+        ]
+      }
+    },
+    {
+      "case_id": "size_thick",
+      "source_id": "success",
+      "step": 0,
+      "task": "thickness_replacement",
+      "role": "challenge",
+      "label": "仅饼干厚度变化：1.15 倍",
+      "variant": {
+        "kind": "thickness",
+        "axis": 1,
+        "factor": 1.15,
+        "fixed": [
+          "width",
+          "height",
+          "mass",
+          "friction",
+          "layout_grid",
+          "cameras",
+          "colors"
+        ]
+      }
+    }
+  ]
+}

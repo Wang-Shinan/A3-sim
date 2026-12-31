@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"
+     role="img" aria-labelledby="title description">
+  <title id="title">DINOv3 × REKI：A3 单视觉塔 VLA</title>
+  <desc id="description">DINOv3 替换 Qwen 原视觉塔。三路图像的二维特征经视觉桥与任务指令融合，REKI 动作专家用图文上下文、左臂状态和记忆生成动作。另有独立的计数和空间定位分支。</desc>
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans CJK SC', 'Noto Sans CJK', sans-serif; fill: #18343b; }
+      .hero { font-size: 59px; font-weight: 700; letter-spacing: -2px; }
+      .subhero { font-size: 23px; }
+      .label { font-size: 15px; font-weight: 700; letter-spacing: 1.4px; }
+      .section { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+      .title { font-size: 29px; font-weight: 700; }
+      .small-title { font-size: 22px; font-weight: 700; }
+      .body { font-size: 19px; }
+      .detail { font-size: 16px; }
+      .muted { fill: #466069; }
+      .teal { fill: #126c5c; }
+      .amber { fill: #914819; }
+      .on-dark { fill: #f7f9f7; }
+      .on-dark-muted { fill: #d0e5ee; }
+      .line { fill: none; stroke: #406878; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+      .spatial-line { fill: none; stroke: #ac622d; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+      .future { stroke-dasharray: 7 7; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" viewBox="0 0 12 12"
+            refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#406878"/>
+    </marker>
+    <marker id="spatial-arrow" markerWidth="12" markerHeight="12" viewBox="0 0 12 12"
+            refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#ac622d"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#f6f7f2"/>
+  <path d="M60 175 H1540 M60 930 H1540" stroke="#cad7d1"/>
+  <rect x="62" y="45" width="16" height="16" rx="4" fill="#17836d"/>
+  <text x="90" y="59" class="label teal">A3 / 2×5 饼干搬运</text>
+  <text x="58" y="120" class="hero">DINOv3 × REKI</text>
+  <text x="62" y="153" class="subhero muted">单视觉塔 VLA · 空间读出与动作预测</text>
+  <rect x="1154" y="59" width="386" height="79" rx="13" fill="#e5efe9" stroke="#c5d9ce"/>
+  <text x="1178" y="91" class="section teal">目标架构 / 尚未做单塔闭环验证</text>
+  <text x="1178" y="118" class="detail muted">只部署 DINOv3，替换 Qwen 原视觉塔</text>
+
+  <text x="60" y="205" class="section muted">01 / 图像输入</text>
+  <text x="331" y="205" class="section teal">02 / 单塔编码与图文融合</text>
+  <text x="1168" y="205" class="section muted">03 / REKI 动作生成</text>
+
+  <g aria-label="推理路径">
+    <path class="line" marker-end="url(#arrow)" d="M283 374 H322"/>
+    <path class="line" marker-end="url(#arrow)" d="M574 374 H612"/>
+    <path class="line" marker-end="url(#arrow)" d="M799 374 H835"/>
+    <path class="line" marker-end="url(#arrow)" d="M1091 374 H1159"/>
+    <text x="1129" y="351" text-anchor="middle" font-size="14" class="muted">交叉注意力</text>
+    <path class="line" marker-end="url(#arrow)" d="M968 270 V291"/>
+    <path class="line" marker-end="url(#arrow)" d="M1354 270 V291"/>
+    <path class="line" marker-end="url(#arrow)" d="M1188 551 V466"/>
+    <path class="line" marker-end="url(#arrow)" d="M1208 462 V546"/>
+    <path class="line" marker-end="url(#arrow)" d="M1432 462 V546"/>
+    <path class="spatial-line" marker-end="url(#spatial-arrow)" d="M452 462 V546"/>
+    <text x="469" y="513" class="detail amber">直接读取二维 patch 网格</text>
+    <path class="spatial-line future" marker-end="url(#spatial-arrow)" d="M785 622 H1026 V486 H1127 V423 H1159"/>
+    <text x="805" y="605" class="detail amber">后续：预测空间条件</text>
+  </g>
+
+  <g aria-label="视觉与语言">
+    <rect x="60" y="316" width="222" height="126" rx="15" fill="#fff" stroke="#c4d4ce"/>
+    <text x="83" y="354" class="title">三路 RGB</text>
+    <text x="84" y="389" class="body">正面 / 左腕 / 右腕</text>
+    <text x="84" y="418" class="detail muted">原 A3 的相机输入</text>
+
+    <rect x="331" y="300" width="242" height="158" rx="15" fill="#def1e8" stroke="#80ad9c"/>
+    <rect x="523" y="324" width="10" height="10" rx="2" fill="#168572"/>
+    <rect x="537" y="324" width="10" height="10" rx="2" fill="#459e8d"/>
+    <rect x="523" y="338" width="10" height="10" rx="2" fill="#459e8d"/>
+    <rect x="537" y="338" width="10" height="10" rx="2" fill="#8abbad"/>
+    <text x="355" y="348" class="title teal">DINOv3</text>
+    <text x="355" y="385" class="body">唯一视觉塔 · ViT-S/16</text>
+    <text x="355" y="420" class="detail muted">每路保留二维 patch 网格</text>
+
+    <rect x="621" y="316" width="177" height="126" rx="15" fill="#fff" stroke="#a9c5ba"/>
+    <text x="641" y="354" class="small-title teal">可训练视觉桥</text>
+    <text x="641" y="386" class="detail">投影 / 网格对齐</text>
+    <text x="641" y="416" class="detail muted">保留相机角色</text>
+
+    <rect x="845" y="220" width="245" height="50" rx="12" fill="#fff" stroke="#c4d4ce"/>
+    <text x="866" y="252" class="body">任务指令</text>
+    <text x="1071" y="252" text-anchor="end" class="detail muted">文本 tokens</text>
+    <rect x="845" y="300" width="245" height="158" rx="15" fill="#edf3f8" stroke="#acbfce"/>
+    <text x="869" y="348" class="title">Qwen3.5-2B</text>
+    <text x="869" y="385" class="body">语言骨干 · 图文融合</text>
+    <text x="869" y="420" class="detail muted">输出图文上下文 tokens</text>
+  </g>
+
+  <g aria-label="REKI 动作专家和输出">
+    <rect x="1168" y="220" width="372" height="50" rx="12" fill="#fff" stroke="#c4d4ce"/>
+    <text x="1192" y="252" class="body">左臂状态 · 7 关节 + 夹爪</text>
+    <text x="1516" y="252" text-anchor="end" class="detail muted">8D</text>
+    <rect x="1168" y="300" width="372" height="158" rx="15" fill="#214354"/>
+    <text x="1192" y="348" class="title on-dark">REKI 动作专家</text>
+    <text x="1192" y="385" class="body on-dark">Flow Matching · 10 步去噪</text>
+    <text x="1192" y="420" class="detail on-dark-muted">状态 + 流时间 t → AdaRMSNorm</text>
+
+    <rect x="1080" y="554" width="220" height="159" rx="15" fill="#edf3f8" stroke="#acbfce"/>
+    <text x="1101" y="593" class="small-title">Register 记忆</text>
+    <text x="1102" y="626" class="detail">每帧 32 个 registers</text>
+    <text x="1102" y="653" class="detail muted">缓存最近 2 帧的 KV</text>
+    <text x="1102" y="681" class="detail muted">加当前帧，k = 3</text>
+    <rect x="1320" y="554" width="220" height="159" rx="15" fill="#e4eef3" stroke="#acbfce"/>
+    <text x="1340" y="591" class="small-title">1 秒动作块</text>
+    <text x="1339" y="642" font-size="38" font-weight="700">20 × 8</text>
+    <text x="1340" y="681" class="detail muted">20 Hz · 左臂绝对关节目标</text>
+  </g>
+
+  <g aria-label="独立空间读出">
+    <rect x="331" y="554" width="453" height="159" rx="15" fill="#fbecdc" stroke="#d5aa82"/>
+    <text x="355" y="594" class="title amber">空间感知头</text>
+    <path d="M355 612 H760 M460 627 V685 M596 627 V685" stroke="#dcc1a9"/>
+    <text x="355" y="651" class="small-title amber">件数</text>
+    <text x="355" y="682" class="detail muted">盒内几块</text>
+    <text x="481" y="651" class="small-title amber">盒内 XY</text>
+    <text x="481" y="682" class="detail muted">每块的位置</text>
+    <text x="617" y="651" class="small-title amber">有效性</text>
+    <text x="617" y="682" class="detail muted">计数 / 定位分开</text>
+  </g>
+
+  <g aria-label="训练专用，部署不使用教师或真值标签">
+    <rect x="60" y="771" width="1480" height="137" rx="15" fill="#ebf0ec" stroke="#cad7d1"/>
+    <text x="85" y="806" class="label teal">只在训练时使用</text>
+    <path d="M550 828 V888 M1040 828 V888" stroke="#c8d7d0"/>
+    <text x="85" y="851" class="small-title">原 REKI 视觉塔</text>
+    <text x="85" y="883" class="detail muted">可选对齐教师 → 同帧指导视觉桥</text>
+    <text x="578" y="851" class="small-title">同批 REKI 格式示范</text>
+    <text x="578" y="883" class="detail muted">原相机、原动作接口 → Flow Matching 监督</text>
+    <text x="1067" y="851" class="small-title">空间标注</text>
+    <text x="1067" y="883" class="detail muted">件数 / 中心 / 可见性 → 只做监督，不作输入</text>
+  </g>
+
+  <path class="line" d="M62 962 H99" marker-end="url(#arrow)"/>
+  <text x="111" y="968" class="detail muted">目标推理路径</text>
+  <path class="spatial-line future" d="M275 962 H312" marker-end="url(#spatial-arrow)"/>
+  <text x="324" y="968" class="detail muted">后续接入，不代表已实现</text>
+  <text x="1539" y="968" text-anchor="end" class="detail muted">A3 v1 架构示意 · 未包含 STOP 决策</text>
+</svg>

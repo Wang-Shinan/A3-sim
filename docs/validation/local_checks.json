@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-24",
+  "platform": "Windows / Python 3.12",
+  "unit_tests": {
+    "passed": 9,
+    "command": "python -m pytest -q",
+    "seconds": 0.5
+  },
+  "ruff": "passed",
+  "compileall": "passed",
+  "cuda_training_verified": false,
+  "github_cpu_ci": {
+    "status": "success",
+    "commit": "1cb02387fb4eefedd447c7a0696d519f8b866de3",
+    "url": "https://github.com/yugwl/roboloop/actions/runs/40092370437"
+  },
+  "native_windows_mujoco_hold_20_steps": "passed; infrastructure only, no REKI inference",
+  "mujoco_record20": "passed: 1280x720 H264 20fps, 20 frames, 1 second, full ffmpeg decode and visual inspection; HoldPolicy only",
+  "native_reki_gpu_training_verified": false,
+  "checkpoint_release_restored_on_server": true,
+  "linux_server_contracts": {
+    "passed": 9,
+    "seconds": 1.6,
+    "shell_syntax": "scripts/bootstrap.sh and scripts/run.sh passed bash -n",
+    "cuda_available": false
+  }
+}

@@ -1,0 +1,24 @@
+# Core versions observed in the successful historical REKI environment.
+# Install torch/torchvision from the official cu128 index first.
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128
+torchcodec==0.10.0
+transformers==5.3.0
+flash-linear-attention==0.4.2
+lerobot==0.5.1
+mujoco==3.16.0
+numpy==2.2.6
+datasets==4.8.5
+huggingface-hub==1.33.0
+safetensors==0.8.0
+accelerate==1.15.0
+pyarrow==26.0.0
+av==15.1.0
+opencv-python==4.14.0.94
+Pillow==11.3.0
+PyYAML==6.0.2
+scipy==1.18.1
+gymnasium==1.4.0
+tqdm==4.67.1
+fire==0.7.1
+imageio==2.38.1

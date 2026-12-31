@@ -1,0 +1,15 @@
+{
+  "time": 1792844408.3680243,
+  "cuda_available": false,
+  "limits": {
+    "memory.max": "2147483648",
+    "memory.current": "2135638016",
+    "memory.events": "low 0\nhigh 0\nmax 478604\noom 0\noom_kill 0",
+    "cpu.max": "50000 100000"
+  },
+  "osmesa_installed": true,
+  "conda_cpp_conflict": "GLIBCXX_3.4.30 missing; per-command LD_PRELOAD of system libstdc++ used",
+  "server_render_status": "terminated by SIGKILL, exit137, kernel oom_kill counter remains 0; root cause unproven",
+  "native_dataset_attempt": "no completed gate, no Python traceback; not counted as a pass",
+  "retry_policy": "no further rendering or native dataset retries in this 2GiB CPU mode; local infrastructure check used instead"
+}

@@ -1,0 +1,187 @@
+{
+  "experiment_id": "ppo_fleet_lora_independent_v1_20261104",
+  "purpose": "independent_rl_from_supervised_reki_residual_plus_lora_200k",
+  "package_root": "/workspace/roboloop/storage/rl/ppo_fleet_lora_independent_v1_20261104",
+  "baseline_config": "rl/configs/baselines_v1.yaml",
+  "baseline_config_sha256": "9cc3e334378758b9a8da380509c6366f81841327fe9945b7b8552e1c189527c1",
+  "selection": {
+    "checkpoint": "/workspace/a3_dual_arm_sim/parallel_20k_20261028/runs/reki-public100-s2024/model/checkpoint-20000",
+    "weight_sha256": "dcd252adec492f5673cb6109241011cbecf40d8485d2445f66fd96b681256640",
+    "checkpoint_format": "parallel20k",
+    "dataset": "public100",
+    "supervised_seed": 2024,
+    "supervised_updates": 20000,
+    "note": "Supervised REKI checkpoint only. No prior RL policy, adapter, critic, optimizer, replay or RNG state is imported. Residual mean starts at zero; LoRA B starts at zero."
+  },
+  "egl": {
+    "a3_source": "/workspace/a3_dual_arm_sim/unpacked/a3_dual_arm_sim/a3_dual_arm_sim",
+    "launcher_source": "/workspace/a3_dual_arm_sim/parallel_20k_20261028",
+    "runtime_env": "/workspace/roboloop/storage/runtime_deps/nvidia-535.216.01/env.sh",
+    "renderer": "nvidia",
+    "one_process_per_physical_gpu": false,
+    "require_context_refresh_on_h20_535": true,
+    "require_rgb_write_guard_on_h20_535": true,
+    "software_fallback": false,
+    "note": "All fleet processes share the single allocated H20; each keeps its own CUDA/EGL context."
+  },
+  "cloud": {
+    "region": "ap-beijing",
+    "resource_group_id": "rsg-example",
+    "gpu_type": "GPU-HCCPNV6",
+    "gpus_per_job": 1,
+    "cpu_cores_per_job": 16,
+    "memory_gib_per_job": 256,
+    "charge_type": "PREPAID",
+    "image_type": "PreSet",
+    "image": "tione.tencentcloudcr.com/qcloud-ti-platform/notebook-conda-gpu:verl0.6.1-vllm0.11.0-torch2.8-py312-cuda12.8-gpu",
+    "cfs_id": "cfs-ini8ib89",
+    "cfs_mount": "/mnt/cfs-omni",
+    "vpc_id": "vpc-l1m9b2a2",
+    "subnet_id": "subnet-8ls1byf",
+    "restart_limit": 0
+  },
+  "config_overrides": {
+    "checkpoint_format": "parallel20k",
+    "reward": {
+      "timeout_completion_bonus": 0.2,
+      "reward_variant": "v2_timeout_partial_completion"
+    },
+    "budget": {
+      "smoke_env_steps_per_arm": 3200,
+      "training_env_steps_per_run": 200000,
+      "checkpoint_env_steps": 20000,
+      "maximum_experiment_wall_hours": 48,
+      "maximum_infrastructure_retries": 0
+    },
+    "resources": {
+      "training_processes": 1,
+      "collector_processes": 4,
+      "cuda_assignment": {
+        "sac": 0,
+        "ppo": 0,
+        "fpo": 0
+      }
+    },
+    "sac": {
+      "gpu": 0
+    },
+    "ppo": {
+      "gpu": 0,
+      "rollout_min_decisions": 128,
+      "minibatch_decisions": 32,
+      "epochs": 4
+    },
+    "fpo": {
+      "gpu": 0
+    },
+    "task": {
+      "profile": "medium"
+    },
+    "ppo_combo": {
+      "max_interventions_per_episode": 8,
+      "cooldown_decisions": 4,
+      "initial_gate_probability": 0.3,
+      "evaluation_gate_threshold": 0.5,
+      "noise_schedule": {
+        "type": "piecewise_fraction",
+        "knots": [
+          [
+            0.0,
+            3.0
+          ],
+          [
+            0.7,
+            1.5
+          ],
+          [
+            1.0,
+            0.9
+          ]
+        ]
+      },
+      "entropy_schedule": {
+        "type": "linear_fraction",
+        "initial": 0.001,
+        "final": 0.0,
+        "end_fraction": 1.0
+      }
+    },
+    "lora": {
+      "rank": 16,
+      "alpha": 32,
+      "targets": [
+        "self_attn.q_proj",
+        "self_attn.v_proj",
+        "cross_attn.q_proj",
+        "cross_attn.v_proj"
+      ],
+      "expected_trainable_parameters": null,
+      "actor_optimizer": "native_StochasticRoundingAdamW_master_weights",
+      "actor_lr": 1e-05,
+      "actor_betas": [
+        0.9,
+        0.95
+      ],
+      "actor_weight_decay": 0.0,
+      "gradient_clip_norm": 1.0,
+      "epochs": 2,
+      "microbatch_decisions": 1,
+      "cfm_draws": 4,
+      "clip_ratio": 0.2,
+      "ratio_difference_clip": 3.0,
+      "draws_at": "collection"
+    },
+    "smoke_overrides": {
+      "lora": {
+        "epochs": 1
+      }
+    }
+  },
+  "jobs": [
+    {
+      "key": "ppo-fleet-lora-independent-s20261107",
+      "arm": "ppo",
+      "learner_seed": 20261107
+    }
+  ],
+  "configuration_rule": "Deep-copy baseline_config and recursively merge config_overrides; set experiment_id to experiment_id+'-'+job.key, purpose to purpose, base_checkpoint and base_weight_sha256 from selection, runtime_env from egl, learner_seeds=[job.learner_seed], output_root=package_root+'/runs/'+job.key. Preserve all other baseline values verbatim. Save each resulting YAML under package_root+'/source/rl/configs/jobs/'+job.key+'.yaml' before freezing the source manifest.",
+  "execution_rule": "Gate 3200 synchronous steps on a fresh worker, then fleet stage: one learner process plus collector_processes collectors on the same GPU; each collector executes an exact disjoint slice of the 200000-step budget and disjoint scene indices (global episode index = collector_index + K*local_episode). Collectors reload the newest published snapshot at every reset; the learner ingests only complete, hash-verified episodes and updates between episodes. Final evaluation unchanged: last published snapshot on scenes 41000-41019.",
+  "source_from": "/workspace/roboloop/storage/rl/ppo_medium_combo_v2_20261101/source",
+  "fleet_semantics": {
+    "budget": "200000 total env steps = 4 collectors x 50000 exact slice each; final in-flight decision may be a collector cut identical to synchronous budget-cut semantics (non-terminal, bootstrapped).",
+    "policy_versions": "Decisions may span published snapshot versions; per-decision behavior log-prob, combo context and collection-time CFM draws are recorded at act time so the behavior likelihood and behavior CFM are exact per row. Advantage normalization pools across versions.",
+    "schedule_clock": "Each collector's combo schedule fraction is its own executed steps over its 50000-step slice, so all collectors anneal in the same phase. The publisher's global clock is only embedded in snapshots for evaluation restore.",
+    "scenes": "Collector i owns global episode indices i, i+4, i+8, ...; scene seed = training_start + (index mod training_count). Episodes are independent; scene coverage is disjoint.",
+    "ingest": "Learner consumes whole episodes only, keyed by (collector_index, seq); receipts and every decision tensor are re-hashed before observe. Update rounds require rollout_min_decisions=128 and happen only at episode boundaries.",
+    "resume": "Learner checkpoints preserve learner+native state, RNG, ingested receipt keys and env_steps; collectors resume from their delivered receipt count. A crashed collector loses only its in-flight episode.",
+    "data_layout": "Learner artifacts live at runs/<key>/ppo/seed<seed>/ as in synchronous runs so gate/train/evaluate paths are unchanged; collector working dirs, trajectories and receipts live under fleet/c<i>/."
+  },
+  "combo_semantics": {
+    "noise": "Frozen inherited actor log_std; effective_std=exp(clamp(log_std,-5,1))*scale. scale follows piecewise_fraction knots over the collector's assigned slice: 3.0 at start, 1.5 at 70%, 0.9 at end; tanh-pre std about 0.67 -> 0.33 -> 0.20, never collapsing below ~90% of the old final floor's 9x.",
+    "sparse": "Learned Bernoulli gate, initial probability 0.3; per-episode hard cap 8 chunks, forced-off 4 chunks after each intervention. Gate/critic observe budget fraction, cooldown fraction and current scale.",
+    "entropy": "Positive hybrid entropy H(Bernoulli)+p*H(tanh-Normal) in unit tanh coordinates, coefficient linear 0.001 to 0 over the full assigned slice.",
+    "lora": "Rank-16 alpha-32 adapters on expert self_attn/cross_attn q_proj and v_proj; base frozen. Each decision fixes cfm_draws=4 (noise,times) and old_cfm under the exact behavior adapter weights at act time. Update applies the FPO-style CFM ratio surrogate (difference clip 3.0, PPO clip 0.2) on adapter params with StochasticRoundingAdamW(lr=1e-5), microbatch 1, 2 epochs. Surrogate absorbs successful exploration into the base; it is not an exact likelihood ratio of the deployed mixture policy.",
+    "evaluation": "Deterministic gate p>=0.5 subject to cap/cooldown; residual tanh_mean; LoRA overlay applied to the base for every native sample. Recorded gate usage decides whether gains came from learning or merely bypassing the residual."
+  },
+  "comparison": {
+    "before_medium_report": "/workspace/roboloop/storage/rl/ppo_s20261107_six_modes_20261101/runs/2x5-medium/summary.json",
+    "before_strict_successes": 4,
+    "before_completed_episodes": 20,
+    "before_raw_final_count": 108,
+    "prior_combo_medium_summary": "/workspace/roboloop/storage/rl/ppo_medium_combo_v2_20261101/runs/ppo-medium-combo-v2-s20261107/ppo/seed20261107/final/summary.json",
+    "prior_combo_strict_successes": 5,
+    "prior_combo_raw_final_count": 122,
+    "scope": "Independent RL from the supervised checkpoint, not continuation of previous RL. Combined exploratory experiment without mechanism-level causal attribution."
+  },
+  "seed_note": "Learner seed 20261107 is retained as an initialization seed only; it does not restore any previous RL state.",
+  "initialization_semantics": {
+    "mode": "independent_from_supervised_checkpoint",
+    "prior_rl_state_loaded": false,
+    "residual_actor": "fresh random hidden layers; zero output mean; log_std=-1.5",
+    "gate": "fresh parameters; initial_probability=0.3",
+    "critic": "fresh; initial value=0",
+    "lora": "fresh rank16 alpha32; random A; zero B",
+    "optimizers": "fresh, empty optimizer states",
+    "smoke": "independent gate weights are discarded before main training"
+  }
+}

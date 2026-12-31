@@ -1,0 +1,411 @@
+{
+  "base": {
+    "repo": "kyutai/reki-2b-libero",
+    "revision": "589bd83a1237d45764fec65830a134ed8a5e3b69",
+    "directory": "models/reki-libero",
+    "repo_type": "model",
+    "files": [
+      {
+        "name": "README.md",
+        "size": 4846,
+        "sha256": "8e371d9bedd4aa0bb166b292f507e910f1d0e31250e5fad8978843e6c13caaea"
+      },
+      {
+        "name": "assets/libero_plus_dark.png",
+        "size": 143812,
+        "sha256": "fd4bfd9d835921c1ae2896412fbc0657f039178b88b7ec0da7bd50303d91ce82"
+      },
+      {
+        "name": "assets/libero_plus_light.png",
+        "size": 155363,
+        "sha256": "a6a6c11f9983dd294e1f6810cb43d300d47bd95dbc9de9306486cb7aadf512fc"
+      },
+      {
+        "name": "config.json",
+        "size": 1172,
+        "sha256": "ce3888ff7be68ed0590942ef3477d828828ef6ead0b68e3c56837d14b5f7370b"
+      },
+      {
+        "name": "model.safetensors",
+        "size": 4817542440,
+        "sha256": "255eae607b3e6d79ac16b03f73a5cb0c642547e08a32011afb417c5349915179"
+      },
+      {
+        "name": "policy_postprocessor.json",
+        "size": 188,
+        "sha256": "6a3f9d750bb94b056dcdab2d6e849aab5048dfc110c46715415dfa1050dcd0b0"
+      },
+      {
+        "name": "policy_preprocessor.json",
+        "size": 307,
+        "sha256": "464745de9396cfcf01199df055fccd867bd04c2e01c810f160a5aea47b7ff852"
+      },
+      {
+        "name": "reki_inference.json",
+        "size": 781,
+        "sha256": "74587f392005c0d168da43fc5d8e52d14d4b3e4eb5732952a04424d9a88b960b"
+      },
+      {
+        "name": "reki_stats.safetensors",
+        "size": 416,
+        "sha256": "3eae5ee83cd7b277a202602fe84415022c50ed2c235f9fc3c97a845c51562775"
+      },
+      {
+        "name": "train_config.yaml",
+        "size": 1986,
+        "sha256": "2ae2196f2e0e82fb656e07fed2c6a5c653e7108d88fc70ba92950c74372dc19b"
+      }
+    ]
+  },
+  "data": {
+    "repo": "Eter0109/a3-front-close-left-100",
+    "revision": "8fdd8a7caf8275eba8be8a83b53a99176a084062",
+    "directory": "datasets/a3-public-100",
+    "repo_type": "dataset",
+    "files": [
+      {
+        "name": "README.md",
+        "size": 1581,
+        "sha256": "0d638a6bca4d462192b94e200ef48b607519a3f4bffba2f71ecf6f6b8a6277f1"
+      },
+      {
+        "name": "a3_episode_metadata.jsonl",
+        "size": 22990,
+        "sha256": "42d6456301738c34d193b7a8113294c4ce719d6c9cfb15f051fa40f44d22a134"
+      },
+      {
+        "name": "attempts.jsonl",
+        "size": 28703,
+        "sha256": "ff3fce56c3c1047235e2ce6c332b6a5a7d1044727fd6b1d10643e535256bdb32"
+      },
+      {
+        "name": "collection_summary.json",
+        "size": 9448,
+        "sha256": "73143f313e175d1f639b0e5189cea59e559a812aff61dac36bb88c95bcbd389c"
+      },
+      {
+        "name": "data/chunk-000/file-000.parquet",
+        "size": 86327010,
+        "sha256": "6a02060737829299f3677bd9b0aba5f6835673a662a635aeb77912df2e3d7223"
+      },
+      {
+        "name": "data/chunk-000/file-001.parquet",
+        "size": 87549502,
+        "sha256": "48fc9b2fc5a96caa8fbdc1590cb607e238311209a32632a4cac93a8f34decfd1"
+      },
+      {
+        "name": "data/chunk-000/file-002.parquet",
+        "size": 86297436,
+        "sha256": "a3c0fa65f068d0b4ef96e528a123a03567d0dbaf23e17370ac8e596954797dda"
+      },
+      {
+        "name": "data/chunk-000/file-003.parquet",
+        "size": 87245158,
+        "sha256": "e32d4bcd73b076d095ceaab6aafe526b9a13bf87da7996d7b4ffaffcb73e919a"
+      },
+      {
+        "name": "data/chunk-000/file-004.parquet",
+        "size": 85414652,
+        "sha256": "4c4d5a89f9f2dcac77ee2f3b32aa68f316eac3d8930573b7b5135a3aa7fdf983"
+      },
+      {
+        "name": "data/chunk-000/file-005.parquet",
+        "size": 86857644,
+        "sha256": "b2404425710242a2d3fbc9a5d2173b8e20817893b705827bffc95cf5ec1bd09e"
+      },
+      {
+        "name": "data/chunk-000/file-006.parquet",
+        "size": 86624593,
+        "sha256": "8716c6e55f4afd889cc80854f6556e74d2011cdaae644e69c7e38514d68164de"
+      },
+      {
+        "name": "data/chunk-000/file-007.parquet",
+        "size": 85898739,
+        "sha256": "06569a5c8f6de1fb7a36c8b9161f8cd42baef107b3869184723c756438976828"
+      },
+      {
+        "name": "data/chunk-000/file-008.parquet",
+        "size": 86330138,
+        "sha256": "464fb7693334c581fc17d27568e26a83a8409a2d8c88420b7f4bb93ffe89557d"
+      },
+      {
+        "name": "data/chunk-000/file-009.parquet",
+        "size": 85610759,
+        "sha256": "058de6726590b1ffd3e07788c6358e4e756a1525f072d892a3685ced44cedaf9"
+      },
+      {
+        "name": "data/chunk-000/file-010.parquet",
+        "size": 86061861,
+        "sha256": "4bc2451f8df2d43de80b1740ea0ae7b6b8153ce0a58c758355c423e52b4989f1"
+      },
+      {
+        "name": "data/chunk-000/file-011.parquet",
+        "size": 85464691,
+        "sha256": "b76b51fbf4b0e8e6d2ce8a7c7ae4c83a42fc44be4d2034d5115ae4dae381987c"
+      },
+      {
+        "name": "data/chunk-000/file-012.parquet",
+        "size": 87900733,
+        "sha256": "47b7a8759aec92071fde79f3823345809eedd3dec04ca78827d3f3adcaa1797b"
+      },
+      {
+        "name": "data/chunk-000/file-013.parquet",
+        "size": 86346958,
+        "sha256": "405c38257224cbaaa32eb1e67b5ba136946540ac468ff1d548437b99302cdae8"
+      },
+      {
+        "name": "data/chunk-000/file-014.parquet",
+        "size": 85853889,
+        "sha256": "32eb8dad91378011bcfc86d74f14d9b830a5963eee36bce4d5ac10305fe7f0a0"
+      },
+      {
+        "name": "data/chunk-000/file-015.parquet",
+        "size": 86419009,
+        "sha256": "bd6ba3386884a5b993774cdc6138262dce65b83b0f64d8502f4abc150c8a76de"
+      },
+      {
+        "name": "data/chunk-000/file-016.parquet",
+        "size": 85689899,
+        "sha256": "f5ba25cdcbde8c17cbb3c93651cac8dc8a1fced1389c8f0a5396072fa1829f49"
+      },
+      {
+        "name": "data/chunk-000/file-017.parquet",
+        "size": 85820555,
+        "sha256": "0f85bb44ab3119a7c8c2f49152c6583e253664eceb86f098600bca7a05c5ecbd"
+      },
+      {
+        "name": "data/chunk-000/file-018.parquet",
+        "size": 85304591,
+        "sha256": "f56595bea6baa6a9de63d462ddf4531ec2b5d5ac0ad1a83e4ebda1f78c7eebe0"
+      },
+      {
+        "name": "data/chunk-000/file-019.parquet",
+        "size": 85772021,
+        "sha256": "665c006e256b4b2ea0154f549833bd4c107412e237376f28ec50e0bdad8a3349"
+      },
+      {
+        "name": "data/chunk-000/file-020.parquet",
+        "size": 86051945,
+        "sha256": "de0fd0f2c313d49c60d2906a720b4bc7b7252c45f7423b31770320649adcf183"
+      },
+      {
+        "name": "data/chunk-000/file-021.parquet",
+        "size": 86606417,
+        "sha256": "66cd2062b4e12cd1f5eead04898399b05a2eeba4f0bc0c99e41c275528718e15"
+      },
+      {
+        "name": "data/chunk-000/file-022.parquet",
+        "size": 85684617,
+        "sha256": "18674269c8cf20e564b7e617a714c9026f3dca4e1b04a691f2a294ed3d8b66c0"
+      },
+      {
+        "name": "data/chunk-000/file-023.parquet",
+        "size": 85237761,
+        "sha256": "eaf40389dbd50ab489c376f39c4915b9c6ca27bddcda60b747d39e9a8ed90f68"
+      },
+      {
+        "name": "data/chunk-000/file-024.parquet",
+        "size": 86092243,
+        "sha256": "e6b3e2aee90bf9e3db01cc6a0a038ef1a42436b20511c7cbf32cb30fcec0a7b0"
+      },
+      {
+        "name": "data/chunk-000/file-025.parquet",
+        "size": 85931766,
+        "sha256": "c811bbe7d1e4f21b518f287040749b0e73f7766b95381ed214cac03ba638d818"
+      },
+      {
+        "name": "data/chunk-000/file-026.parquet",
+        "size": 85721818,
+        "sha256": "51a2651af9d4e14e31ff411570db0ab0859a101a0cfdf89686975cd88dcafd64"
+      },
+      {
+        "name": "data/chunk-000/file-027.parquet",
+        "size": 87548484,
+        "sha256": "313eb69e62bf9bb41ed1d06d19abf7dd48a1745eae3875c792918411d71986c9"
+      },
+      {
+        "name": "data/chunk-000/file-028.parquet",
+        "size": 87010025,
+        "sha256": "04ccc74fc6b1a4c5689a0b5dbb7e1fced66a65761a8bd62158c9912ad471b7c0"
+      },
+      {
+        "name": "data/chunk-000/file-029.parquet",
+        "size": 84847414,
+        "sha256": "4be501f7d0f416871d9c360d082a18bd1c6416f4757b821c092a18322cef37e9"
+      },
+      {
+        "name": "data/chunk-000/file-030.parquet",
+        "size": 85822475,
+        "sha256": "50fbf3afbae01894331206d244e1cc1810aad23d6293b2d09638ff16abcab9f5"
+      },
+      {
+        "name": "data/chunk-000/file-031.parquet",
+        "size": 85350793,
+        "sha256": "d761c75d45bb0d9f2b230e0dc9e55fb34ec4df75423986b62c998c653ffa046f"
+      },
+      {
+        "name": "data/chunk-000/file-032.parquet",
+        "size": 86733033,
+        "sha256": "bff45cc1a037f0063d148723d7cd61ed4f31cdfbd72945858009614bf077c1dc"
+      },
+      {
+        "name": "data/chunk-000/file-033.parquet",
+        "size": 85934859,
+        "sha256": "3bb73d9c2c0d109c81b703a7f0494ec3c9171c071f74cc7d9dd6f88d81b38553"
+      },
+      {
+        "name": "data/chunk-000/file-034.parquet",
+        "size": 87055665,
+        "sha256": "464ebe7252aa60c5b204d9aee2d2007a01e1f4f7d021587e931a6fb64cbf0e9f"
+      },
+      {
+        "name": "data/chunk-000/file-035.parquet",
+        "size": 86932482,
+        "sha256": "d8863be09a1380ff152ca7b25d6e49fcde8d1e2489b82434c2085915d9cfa355"
+      },
+      {
+        "name": "data/chunk-000/file-036.parquet",
+        "size": 86153479,
+        "sha256": "6537c40772ea2fe3f32006c6a68ed9529828c7ec330fdf95ff32bfb40a8dba92"
+      },
+      {
+        "name": "data/chunk-000/file-037.parquet",
+        "size": 85349827,
+        "sha256": "dafcb741cf1da48c8d9592a20f863c619a446616f66720a5e0ac3bc483374e99"
+      },
+      {
+        "name": "data/chunk-000/file-038.parquet",
+        "size": 86656852,
+        "sha256": "e0e9f915f9ca4b3f8eb572021b6fe48901837265a28f12015743944d6c4972e9"
+      },
+      {
+        "name": "data/chunk-000/file-039.parquet",
+        "size": 86365213,
+        "sha256": "62d8f474a5491e985a0d4717441f7e3337fe6e5166c798284f406e1f593eb920"
+      },
+      {
+        "name": "data/chunk-000/file-040.parquet",
+        "size": 86012583,
+        "sha256": "ef6e050e0950eee6311d3636b5e4c96639c256713f56105d015e430868d55db9"
+      },
+      {
+        "name": "data/chunk-000/file-041.parquet",
+        "size": 86111208,
+        "sha256": "916a0f1c818ed00d0a1712e59d091ea7c2951af9ff8dbed38d41841f0f4c256d"
+      },
+      {
+        "name": "data/chunk-000/file-042.parquet",
+        "size": 86679683,
+        "sha256": "becfcc13f908624ff5ee4aef5b1549e509788c160c0524c978be85eb94dbabf3"
+      },
+      {
+        "name": "data/chunk-000/file-043.parquet",
+        "size": 84862500,
+        "sha256": "8c3827c338518a68a6a2e470727f54804e1293a393bf5322bc644123809cdc27"
+      },
+      {
+        "name": "data/chunk-000/file-044.parquet",
+        "size": 84884741,
+        "sha256": "253520ed4c1a1d67bef5ac6628b992cd68d9de818303c74d1f01508b877686bf"
+      },
+      {
+        "name": "data/chunk-000/file-045.parquet",
+        "size": 85659627,
+        "sha256": "fbe7473a27206ba0b370a85868088c89786e4b7f5cacabddfbe3f14843fc0f3e"
+      },
+      {
+        "name": "data/chunk-000/file-046.parquet",
+        "size": 87288488,
+        "sha256": "d64602049a0394b14c9c7970f844ba7ecbfc8f2ee2b9228676c418feb96b1230"
+      },
+      {
+        "name": "data/chunk-000/file-047.parquet",
+        "size": 85820669,
+        "sha256": "f812b3c112f9dcba544f2ad6cbcc37194107c7a2f20ce8050d46e7c24924552a"
+      },
+      {
+        "name": "data/chunk-000/file-048.parquet",
+        "size": 85427619,
+        "sha256": "64c24728d8041c8a2620285577545a229c4b5f58f2f9c5c9f2108904cd54b771"
+      },
+      {
+        "name": "data/chunk-000/file-049.parquet",
+        "size": 85306852,
+        "sha256": "15ddd0da98132d32a908f0cb04cc0c7a00ed5de9961e937940cb1c67fe38771e"
+      },
+      {
+        "name": "meta/episodes/chunk-000/file-000.parquet",
+        "size": 113019,
+        "sha256": "68908e3948b2d1521f1ea4cf492374ce845681d05f4449794ffd3946a4c615c0"
+      },
+      {
+        "name": "meta/episodes/chunk-000/file-001.parquet",
+        "size": 434670,
+        "sha256": "6ff583f60da252dbc2ac1bd1f39d083c760f6a582f7eadf153ed1fc7f7d71f32"
+      },
+      {
+        "name": "meta/info.json",
+        "size": 3487,
+        "sha256": "7c9d2fddee8fcdd990effda10e255f134ccb21b4334b95f4f7529a910a6db82a"
+      },
+      {
+        "name": "meta/stats.json",
+        "size": 25068,
+        "sha256": "7376a0a2d68f2bc358511d07d396337151a1962dab85e67b843b97725ef44c53"
+      },
+      {
+        "name": "meta/tasks.parquet",
+        "size": 2165,
+        "sha256": "82fd48e3722f575b42c453344d595c55b722472614d6fe2f7fa8d344e048e726"
+      }
+    ]
+  },
+  "processor": {
+    "repo": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "directory": "support/qwen-config",
+    "repo_type": "model",
+    "files": [
+      {
+        "name": "chat_template.jinja",
+        "size": 7755,
+        "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+      },
+      {
+        "name": "config.json",
+        "size": 2908,
+        "sha256": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4"
+      },
+      {
+        "name": "merges.txt",
+        "size": 3353259,
+        "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 390,
+        "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 12807982,
+        "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 16709,
+        "sha256": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+      },
+      {
+        "name": "video_preprocessor_config.json",
+        "size": 385,
+        "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+      },
+      {
+        "name": "vocab.json",
+        "size": 6722759,
+        "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "output": "/root/autodl-tmp/roboloop/storage/checks/restored2000",
+  "sha256": "006be5725078d1475b9e0345f59078a73033e7f25caeeff0d97a72c92457942b",
+  "step": 2000,
+  "complete": true,
+  "parts_and_archive_and_weight_sha_verified": true,
+  "optimizer_included": false,
+  "source_checkpoint_unchanged": true,
+  "time": 1792844462.6428828
+}

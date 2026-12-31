@@ -1,0 +1,9 @@
+# Historical comparison protocol. These seeds have already been examined.
+task: 2x5
+profile: basic
+source_column: 1
+control_hz: 20
+max_steps: 1600
+success_hold_steps: 20
+compile: false
+seeds: [38000, 38001, 38002, 38003, 38004, 38005, 38006, 38007, 38008, 38009, 38010, 38011, 38012, 38013, 38014, 38015, 38016, 38017, 38018, 38019]

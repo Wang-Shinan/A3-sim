@@ -1,0 +1,131 @@
+{
+  "experiment_id": "ppo_medium_combo_v2_20261101",
+  "purpose": "single_combo_noise_annealing_sparse_gate_entropy_medium_ppo_v2",
+  "package_root": "/workspace/roboloop/storage/rl/ppo_medium_combo_v2_20261101",
+  "baseline_config": "rl/configs/baselines_v1.yaml",
+  "baseline_config_sha256": "9cc3e334378758b9a8da380509c6366f81841327fe9945b7b8552e1c189527c1",
+  "selection": {
+    "checkpoint": "/workspace/a3_dual_arm_sim/parallel_20k_20261028/runs/reki-public100-s2024/model/checkpoint-20000",
+    "weight_sha256": "dcd252adec492f5673cb6109241011cbecf40d8485d2445f66fd96b681256640",
+    "checkpoint_format": "parallel20k",
+    "dataset": "public100",
+    "supervised_seed": 2024,
+    "supervised_updates": 20000,
+    "report": "/workspace/a3_dual_arm_sim/parallel_20k_20261028/evals/nvidia/reki-public100-s2024/attempts/tione_resume_20261030/report.json",
+    "report_sha256": "0b8b8086cefd2fc4864f6ec7980c7ba2ff19a175d452dca866f2f6bb93cdb0c2",
+    "total_score": 179,
+    "maximum_score": 200,
+    "strict_successes": 16,
+    "completed_episodes": 20,
+    "note": "Frozen REKI base retained; PPO actor warm-started from s20261107 final policy, not zero residual."
+  },
+  "egl": {
+    "a3_source": "/workspace/a3_dual_arm_sim/unpacked/a3_dual_arm_sim/a3_dual_arm_sim",
+    "launcher_source": "/workspace/a3_dual_arm_sim/parallel_20k_20261028",
+    "runtime_env": "/workspace/roboloop/storage/runtime_deps/nvidia-535.216.01/env.sh",
+    "renderer": "nvidia",
+    "one_process_per_physical_gpu": true,
+    "require_context_refresh_on_h20_535": true,
+    "require_rgb_write_guard_on_h20_535": true,
+    "software_fallback": false
+  },
+  "cloud": {
+    "region": "ap-beijing",
+    "resource_group_id": "rsg-example",
+    "gpu_type": "GPU-HCCPNV6",
+    "gpus_per_job": 1,
+    "cpu_cores_per_job": 16,
+    "memory_gib_per_job": 256,
+    "charge_type": "PREPAID",
+    "image_type": "PreSet",
+    "image": "tione.tencentcloudcr.com/qcloud-ti-platform/notebook-conda-gpu:verl0.6.1-vllm0.11.0-torch2.8-py312-cuda12.8-gpu",
+    "cfs_id": "cfs-ini8ib89",
+    "cfs_mount": "/mnt/cfs-omni",
+    "vpc_id": "vpc-l1m9b2a2",
+    "subnet_id": "subnet-8ls1byf",
+    "restart_limit": 0
+  },
+  "config_overrides": {
+    "checkpoint_format": "parallel20k",
+    "reward": {
+      "timeout_completion_bonus": 0.2,
+      "reward_variant": "v2_timeout_partial_completion"
+    },
+    "budget": {
+      "smoke_env_steps_per_arm": 3200,
+      "training_env_steps_per_run": 20000,
+      "maximum_experiment_wall_hours": 48,
+      "maximum_infrastructure_retries": 0
+    },
+    "resources": {
+      "training_processes": 1,
+      "cuda_assignment": {
+        "sac": 0,
+        "ppo": 0,
+        "fpo": 0
+      }
+    },
+    "sac": {
+      "gpu": 0
+    },
+    "ppo": {
+      "gpu": 0
+    },
+    "fpo": {
+      "gpu": 0
+    },
+    "task": {
+      "profile": "medium"
+    },
+    "initial_policy": {
+      "path": "/workspace/roboloop/storage/rl/ppo_medium_combo_v2_20261101/initial_policy",
+      "sha256": "902ad524b2e1ddd81dc5e787bf14f684d69eed68a5b459d8d3e076a6eed27ddc",
+      "mode": "actor_only_fresh_critic_optimizer"
+    },
+    "ppo_combo": {
+      "max_interventions_per_episode": 4,
+      "cooldown_decisions": 4,
+      "noise_decay_env_steps": 16000,
+      "noise_scale_initial": 1.0,
+      "noise_scale_final": 0.1,
+      "entropy_decay_env_steps": 16000,
+      "entropy_initial": 0.001,
+      "entropy_final": 0.0,
+      "initial_gate_probability": 0.1,
+      "evaluation_gate_threshold": 0.5
+    }
+  },
+  "jobs": [
+    {
+      "key": "ppo-medium-combo-v2-s20261107",
+      "arm": "ppo",
+      "learner_seed": 20261107
+    }
+  ],
+  "reward_v2_spec": {
+    "change_from_v1": "原势能塑形与终止语义全部保留；新增：当 terminal=True 且非严格成功且非安全失败时（即正常任务超时终止），本步额外给 timeout_completion_bonus × clip(最终入盒数,0,10)/10 = 0.2×placed/10 的终局奖励，使失败轨迹按完成度可分。安全失败只记 -1、不给部分完成分；成功仍是 +1（placed=10 的成功不重复加此项）；预算切断非 terminal、不加。",
+    "rationale": "v1 中放入若干块后超时的失败局净回报约等于零块局，失败轨迹间无梯度；此前与 lead 商定的 v2 设计仅此一处差异，其余协议不变，与 rl_best_reki_20261031 的 PPO 组可直接对照奖励版本的效果。"
+  },
+  "configuration_rule": "Deep-copy baseline_config and recursively merge config_overrides; set experiment_id to experiment_id+'-'+job.key, purpose to purpose, base_checkpoint and base_weight_sha256 from selection, runtime_env from egl, learner_seeds=[job.learner_seed], output_root=package_root+'/runs/'+job.key. Preserve all other baseline values verbatim. Save each resulting YAML under package_root+'/source/rl/configs/jobs/'+job.key+'.yaml' before freezing the source manifest.",
+  "execution_rule": "Single new combined PPO run; gate3200 then restart same initial actor and freshly initialized gate/critic/optimizer for main20000. Phase clocks independent, schedule horizon16000 physical steps in each phase. Medium training scenes40000+, gate43000/43001, final41000..41019. Native REKI frozen, runtime EGL guards enforced, one GPU,48h,0retries. Old plain-medium task unchanged.",
+  "source_from": "/workspace/roboloop/storage/rl/ppo_medium_v2_adapt_20261101/source",
+  "initial_policy_from": "/workspace/roboloop/storage/rl/rl_ppo_v2_20261031/runs/ppo-v2-s20261107/ppo/seed20261107/policy_snapshots/env_20000_update_132",
+  "comparison": {
+    "before_medium_report": "/workspace/roboloop/storage/rl/ppo_s20261107_six_modes_20261101/runs/2x5-medium/summary.json",
+    "before_strict_successes": 4,
+    "before_completed_episodes": 20,
+    "before_raw_final_count": 108,
+    "scope": "Single combined intervention, not ablations; same input residual actor, base and seed as plain medium adaptation. A new gate changes initial deployed behavior: probability0.1 with deterministic0.5 threshold => zero residual initially. Any benefit may come from bypassing old residual rather than learning; report actual training/eval gate usage. No per-mechanism causal attribution.",
+    "plain_medium_training_task": "train-example"
+  },
+  "seed_note": "Existing workspace learner_for fix explicitly passes learner_seed into PPOLearner; prior batch only wired scene/exploration seed and defaulted learner initialization. This experiment records configured seed and real learner.seed.",
+  "support_from": "/workspace/roboloop/storage/rl/ppo_medium_v2_adapt_20261101/support",
+  "combo_semantics": {
+    "noise": "Freeze inherited actor log_std; effective_std=exp(clamp(log_std,-5,1))*linear_scale(1 to0.1 over16000 physical steps). Evaluation uses tanh_mean without Gaussian draws.",
+    "sparse": "Learned Bernoulli gate with per-episode hardcap4, each intervention one20-step chunk; after an intervention force4 subsequent chunks off. Exactzero residual when off. Gate/critic receive budget fraction,cooldown fraction,noise scale; actor retains original feature shape.",
+    "entropy": "Positive hybrid entropy H(Bernoulli)+p*H(tanh_Normal), pereligible decision in unit tanh residual coordinates; Monte Carlo reparameterized conditional entropy with private RNG. Coefficient linear0.001 to0 by16000steps. Added to policy objective, NOT environmental reward. Forcedoff states have zero policy likelihood and entropy gradient.",
+    "ppo": "Old and new joint log probability use same behavior context and noise scale. For eligible off, logp=log(1-p); on, logp=log(p)+continuouslogp; forcedoff logp=0. Preserve collector-cut bootstrap and GAE semantics.",
+    "evaluation": "Gate deterministic p>=0.5 subject to same hardcap/cooldown; residual tanh_mean. Record gate probabilities, eligibility,budget,actual on steps. Initial gate closes on all states so inputactor equality does not imply initial behavior equality.",
+    "snapshots": "Include actor,gate,combo settings and schedule clock; full checkpoint additionally preserves critic,optimizers,RNG,episode gate state and rollout contexts. Independent gate weights discarded before main."
+  }
+}

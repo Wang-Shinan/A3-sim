@@ -1,0 +1,58 @@
+{
+  "release_id": 422708618,
+  "tag": "reki-a3-step2000",
+  "draft": false,
+  "assets": [
+    {
+      "id": 672174901,
+      "name": "checkpoint.tar.part000",
+      "size": 1073741824,
+      "digest": "sha256:24f358ac6f86d49df01eb2b503ebccffb35b098cb00830e21b56dcbd23566e35",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/yugwl/roboloop/releases/download/untagged-d29a538dc0d670270e3a/checkpoint.tar.part000"
+    },
+    {
+      "id": 672177971,
+      "name": "checkpoint.tar.part001",
+      "size": 1073741824,
+      "digest": "sha256:be17b03192e2a9f3e54ef880950d27d5b95bcbc0b75000ab922928f9cfe7704d",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/yugwl/roboloop/releases/download/untagged-d29a538dc0d670270e3a/checkpoint.tar.part001"
+    },
+    {
+      "id": 672182912,
+      "name": "checkpoint.tar.part002",
+      "size": 1073741824,
+      "digest": "sha256:1ed883780d690a8c85d4c355db34c47d842ba24bbfe0174a24919c0cf01909da",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/yugwl/roboloop/releases/download/untagged-d29a538dc0d670270e3a/checkpoint.tar.part002"
+    },
+    {
+      "id": 672186683,
+      "name": "checkpoint.tar.part003",
+      "size": 1073741824,
+      "digest": "sha256:20c503585746e661fa3a3621fd9039d7549423c45ccfb39d38ab6499b32ee3a9",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/yugwl/roboloop/releases/download/untagged-d29a538dc0d670270e3a/checkpoint.tar.part003"
+    },
+    {
+      "id": 672189970,
+      "name": "checkpoint.tar.part004",
+      "size": 545531904,
+      "digest": "sha256:a84107cd4f8986028480cdd8b18ac28967950ea51ad0024b7f2514dccc9f6a99",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/yugwl/roboloop/releases/download/untagged-d29a538dc0d670270e3a/checkpoint.tar.part004"
+    },
+    {
+      "id": 672191547,
+      "name": "checkpoint_manifest.json",
+      "size": 1216,
+      "digest": "sha256:12f4c678693a2e5aa5d722aa050799e325fffff2a9244233f2f90a6693eb2373",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/yugwl/roboloop/releases/download/untagged-d29a538dc0d670270e3a/checkpoint_manifest.json"
+    }
+  ],
+  "url": "https://github.com/yugwl/roboloop/releases/tag/reki-a3-step2000",
+  "status": "complete",
+  "finished": 1792844197.4049308
+}

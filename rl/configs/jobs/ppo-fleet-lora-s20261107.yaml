@@ -1,0 +1,290 @@
+schema_version: 1
+experiment_id: ppo_fleet_lora_v1_20261103-ppo-fleet-lora-s20261107
+purpose: fleet_parallel_collection_residual_plus_lora_high_initial_noise_slow_anneal_medium_ppo_v2
+base_checkpoint: /workspace/a3_dual_arm_sim/parallel_20k_20261028/runs/reki-public100-s2024/model/checkpoint-20000
+base_weight_sha256: dcd252adec492f5673cb6109241011cbecf40d8485d2445f66fd96b681256640
+output_root: /workspace/roboloop/storage/rl/ppo_fleet_lora_v1_20261103/runs/ppo-fleet-lora-s20261107
+runtime_env: /workspace/roboloop/storage/runtime_deps/nvidia-535.216.01/env.sh
+learner_seeds:
+- 20261107
+scene_seeds:
+  smoke:
+  - 43000
+  - 43001
+  training_start: 40000
+  training_count: 1000
+  development:
+  - 42000
+  - 42001
+  - 42002
+  final:
+  - 41000
+  - 41001
+  - 41002
+  - 41003
+  - 41004
+  - 41005
+  - 41006
+  - 41007
+  - 41008
+  - 41009
+  - 41010
+  - 41011
+  - 41012
+  - 41013
+  - 41014
+  - 41015
+  - 41016
+  - 41017
+  - 41018
+  - 41019
+task:
+  task: 2x5
+  profile: medium
+  source_column: 1
+  control_hz: 20
+  episode_max_env_steps: 1600
+  success_hold_steps: 20
+  actions_per_decision: 20
+  history_k: 3
+  compile: false
+  ema: false
+  render_every_env_step: true
+budget:
+  training_env_steps_per_run: 200000
+  checkpoint_env_steps: 20000
+  smoke_env_steps_per_arm: 3200
+  maximum_experiment_wall_hours: 48
+  maximum_infrastructure_retries: 0
+  final_evaluation_policy: last_training_checkpoint_only
+  final_evaluation_episodes_per_policy: 20
+  evaluate_frozen_control: true
+  extra_training_on_failure: false
+smoke_overrides:
+  purpose: independent_gate_only_discard_weights_before_main_training
+  sac:
+    learning_starts_decisions: 8
+    batch_size: 8
+  ppo:
+    rollout_min_decisions: 8
+    minibatch_decisions: 8
+    epochs: 1
+  fpo:
+    rollout_min_decisions: 8
+    effective_minibatch_decisions: 4
+    epochs: 1
+  lora:
+    epochs: 1
+  allow_final_collector_cut_flush: true
+reward:
+  frame_discount: 0.9995
+  strict_success_bonus: 1.0
+  safety_failure_penalty: -1.0
+  potential_scale: 0.2
+  potential: clip_cookies_in_target_0_10_divided_by_10
+  terminal_potential: 0.0
+  task_time_limit_is_terminal: true
+  collection_budget_cut_is_terminal: false
+  use_raw_env_reward_for_learning: false
+  timeout_completion_bonus: 0.2
+  reward_variant: v2_timeout_partial_completion
+residual:
+  correction_per_decision: constant_8d_over_20_actions
+  bounds:
+  - 0.03
+  - 0.03
+  - 0.03
+  - 0.03
+  - 0.03
+  - 0.03
+  - 0.03
+  - 0.05
+  units: first_7_radians_last_gripper_fraction
+  distribution: tanh_diagonal_gaussian
+  initial_mean: 0.0
+  initial_log_std: -1.5
+  log_std_min: -5.0
+  log_std_max: 1.0
+  policy_features: frozen_vlm_mean_layernorm_state8_base_chunk160_remaining_time1
+  actor_hidden:
+  - 256
+  - 256
+  critic_hidden:
+  - 256
+  - 256
+  activation: relu
+  privileged_actor_inputs: false
+  replay_action_coordinates: unit_tanh_residual_not_physical_action
+  evaluation_action: tanh_mean
+initial_policy:
+  path: /workspace/roboloop/storage/rl/ppo_fleet_lora_v1_20261103/initial_policy
+  sha256: 902ad524b2e1ddd81dc5e787bf14f684d69eed68a5b459d8d3e076a6eed27ddc
+  mode: actor_only_fresh_critic_optimizer
+sac:
+  gpu: 0
+  actor_lr: 0.0003
+  critic_lr: 0.0003
+  temperature_lr: 0.0003
+  initial_temperature: 0.01
+  target_entropy: -8.0
+  target_tau: 0.005
+  replay_decisions: 10000
+  learning_starts_decisions: 128
+  batch_size: 64
+  updates_per_decision: 1
+  critics: 2
+  critic_target: min_of_two_target_critics
+  gradient_clip_norm: 1.0
+  demonstration_replay: false
+ppo:
+  gpu: 0
+  actor_lr: 0.0003
+  critic_lr: 0.0003
+  rollout_min_decisions: 128
+  update_only_between_episodes: true
+  epochs: 4
+  minibatch_decisions: 32
+  gae_lambda_per_decision: 0.95
+  clip_ratio: 0.2
+  value_loss_coefficient: 0.5
+  entropy_coefficient: 0.0
+  gradient_clip_norm: 0.5
+  normalize_advantages: true
+fpo:
+  gpu: 0
+  reference_repository: https://github.com/akanazawa/fpo
+  reference_revision: 418c2554f7cd22d52e14c07d951280929d73bf2f
+  variant: conditional_cfm_ratio_with_stop_gradient_behavior_register_context
+  trainable: original_reki_expert_only_parameter_set
+  expected_trainable_parameters: 194430240
+  actor_optimizer: native_StochasticRoundingAdamW_master_weights
+  actor_lr: 1.0e-06
+  actor_betas:
+  - 0.9
+  - 0.95
+  actor_weight_decay: 0.0
+  critic_lr: 0.0003
+  critic_hidden:
+  - 256
+  - 256
+  critic_features: frozen_vlm_mean_layernorm_state8_remaining_time1
+  rollout_min_decisions: 128
+  update_only_between_episodes: true
+  epochs: 2
+  effective_minibatch_decisions: 8
+  microbatch_decisions: 1
+  cfm_draws: 4
+  cfm_time_distribution: uniform_0_1
+  cfm_time_convention: x_t_equals_t_noise_plus_1_minus_t_action
+  cfm_reduction: mean_over_executed_time_positions_and_8_real_action_dimensions
+  ratio_difference_clip: 3.0
+  ratio_scale: 1.0
+  clip_ratio: 0.2
+  gae_lambda_per_decision: 0.95
+  normalize_advantages: true
+  positive_advantages: false
+  gradient_clip_norm: 1.0
+  entropy_coefficient: 0.0
+  bc_auxiliary_coefficient: 0.0
+  evaluation_action: original_native_flow_sampling
+ppo_combo:
+  max_interventions_per_episode: 8
+  cooldown_decisions: 4
+  initial_gate_probability: 0.3
+  evaluation_gate_threshold: 0.5
+  noise_schedule:
+    type: piecewise_fraction
+    knots:
+    - [0.0, 3.0]
+    - [0.7, 1.5]
+    - [1.0, 0.9]
+  entropy_schedule:
+    type: linear_fraction
+    initial: 0.001
+    final: 0.0
+    end_fraction: 1.0
+lora:
+  rank: 16
+  alpha: 32
+  targets:
+  - self_attn.q_proj
+  - self_attn.v_proj
+  - cross_attn.q_proj
+  - cross_attn.v_proj
+  expected_trainable_parameters: null
+  actor_optimizer: native_StochasticRoundingAdamW_master_weights
+  actor_lr: 0.00001
+  actor_betas:
+  - 0.9
+  - 0.95
+  actor_weight_decay: 0.0
+  gradient_clip_norm: 1.0
+  epochs: 2
+  microbatch_decisions: 1
+  cfm_draws: 4
+  clip_ratio: 0.2
+  ratio_difference_clip: 3.0
+  draws_at: collection
+capture:
+  enabled_for:
+  - smoke
+  - training
+  - development
+  - final
+  - frozen_control
+  image_format: lossless_npz_uint8_rgb
+  cameras:
+  - front
+  - left_wrist
+  - right_wrist
+  image_shape:
+  - 256
+  - 256
+  - 3
+  frames_per_archive: 50
+  observation_frames_per_complete_episode: env_steps_plus_one
+  transitions: jsonl
+  decisions: jsonl_plus_tensor_archives
+  retain:
+  - success
+  - policy_failure
+  - infrastructure_partial
+  evaluation_data_training_eligible: false
+  include_requested_and_applied_actions: true
+  include_base_and_residual_actions: true
+  include_native_and_training_rewards: true
+  include_policy_version_per_transition: true
+  include_reset_options_and_randomization: true
+  hash_completed_artifacts: true
+  maximum_total_data_gib: 500
+resources:
+  training_processes: 1
+  collector_processes: 4
+  cuda_assignment:
+    sac: 0
+    ppo: 0
+    fpo: 0
+  torch_threads_per_process: 1
+  torch_interop_threads_per_process: 1
+  maximum_cuda_reserved_gib_per_gpu: 80
+  minimum_container_available_gib_to_launch: 40
+  pause_new_work_at_container_used_gib: 220
+  stop_owned_workers_at_container_used_gib: 240
+  minimum_filesystem_free_gib: 500
+  stale_worker_heartbeat_minutes: 20
+  monitor_interval_seconds: 60
+  global_cache_drop_allowed: false
+  delete_checkpoints_or_trajectories_allowed: false
+evaluation:
+  primary_metric: strict_successes_over_completed_20_episodes
+  secondary_metric: final_placed_over_200
+  interval: wilson95
+  timeouts_are_policy_failures: true
+  infrastructure_errors_are_policy_failures: false
+  paired_scene_seeds: true
+  policy_noise_seed_base: 910000
+  policy_noise_seed_is_independent_of_scene_seed: true
+  deterministic_residual_policy: true
+  no_checkpoint_selection_on_final_seeds: true
+  report_all_arms_including_failed_or_incomplete: true
+checkpoint_format: parallel20k

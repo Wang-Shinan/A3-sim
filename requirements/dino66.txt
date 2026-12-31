@@ -1,0 +1,13 @@
+# Python 3.12, Linux, NVIDIA CUDA. Install torch and torchvision first.
+-c constraints-cu128.txt
+torch
+torchvision
+timm==1.0.24
+flash-linear-attention
+scipy
+transformers
+numpy
+huggingface-hub
+Pillow
+safetensors
+PyYAML

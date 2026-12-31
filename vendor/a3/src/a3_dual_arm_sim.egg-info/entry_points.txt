@@ -1,0 +1,2 @@
+[console_scripts]
+a3-sim = a3_dual_arm_sim.cli:main

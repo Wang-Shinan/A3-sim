@@ -1,0 +1,10 @@
+torch<2.15,>=2.10
+torchvision
+flash-linear-attention<0.5,>=0.4.2
+scipy
+transformers<5.9,>=5.3
+numpy
+huggingface_hub
+pillow
+safetensors
+pyyaml

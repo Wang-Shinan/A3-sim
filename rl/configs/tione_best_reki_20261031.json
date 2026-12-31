@@ -1,0 +1,75 @@
+{
+  "experiment_id": "rl_best_reki_20261031",
+  "purpose": "paired_residual_sac_ppo_pilot_two_learner_seeds",
+  "package_root": "/workspace/roboloop/storage/rl/rl_best_reki_20261031",
+  "baseline_config": "rl/configs/baselines_v1.yaml",
+  "baseline_config_sha256": "9cc3e334378758b9a8da380509c6366f81841327fe9945b7b8552e1c189527c1",
+  "selection": {
+    "checkpoint": "/workspace/a3_dual_arm_sim/parallel_20k_20261028/runs/reki-public100-s2024/model/checkpoint-20000",
+    "weight_sha256": "dcd252adec492f5673cb6109241011cbecf40d8485d2445f66fd96b681256640",
+    "checkpoint_format": "parallel20k",
+    "dataset": "public100",
+    "supervised_seed": 2024,
+    "supervised_updates": 20000,
+    "report": "/workspace/a3_dual_arm_sim/parallel_20k_20261028/evals/nvidia/reki-public100-s2024/attempts/tione_resume_20261030/report.json",
+    "report_sha256": "0b8b8086cefd2fc4864f6ec7980c7ba2ff19a175d452dca866f2f6bb93cdb0c2",
+    "total_score": 179,
+    "maximum_score": 200,
+    "strict_successes": 16,
+    "completed_episodes": 20,
+    "selection_scene_seeds": [38000, 38001, 38002, 38003, 38004, 38005, 38006, 38007, 38008, 38009, 38010, 38011, 38012, 38013, 38014, 38015, 38016, 38017, 38018, 38019],
+    "criterion": "highest_total_score_and_strict_success_rate_among_completed_comparable_reki_reports",
+    "selection_set_is_not_final_rl_evaluation": true
+  },
+  "egl": {
+    "a3_source": "/workspace/a3_dual_arm_sim/unpacked/a3_dual_arm_sim/a3_dual_arm_sim",
+    "launcher_source": "/workspace/a3_dual_arm_sim/parallel_20k_20261028",
+    "runtime_env": "/workspace/roboloop/storage/runtime_deps/nvidia-535.216.01/env.sh",
+    "renderer": "nvidia",
+    "one_process_per_physical_gpu": true,
+    "require_context_refresh_on_h20_535": true,
+    "require_rgb_write_guard_on_h20_535": true,
+    "software_fallback": false
+  },
+  "cloud": {
+    "region": "ap-beijing",
+    "resource_group_id": "rsg-example",
+    "gpu_type": "GPU-HCCPNV6",
+    "gpus_per_job": 1,
+    "cpu_cores_per_job": 16,
+    "memory_gib_per_job": 256,
+    "charge_type": "PREPAID",
+    "image_type": "PreSet",
+    "image": "tione.tencentcloudcr.com/qcloud-ti-platform/notebook-conda-gpu:verl0.6.1-vllm0.11.0-torch2.8-py312-cuda12.8-gpu",
+    "cfs_id": "cfs-ini8ib89",
+    "cfs_mount": "/mnt/cfs-omni",
+    "vpc_id": "vpc-l1m9b2a2",
+    "subnet_id": "subnet-8ls1byf",
+    "restart_limit": 0
+  },
+  "config_overrides": {
+    "checkpoint_format": "parallel20k",
+    "budget": {
+      "smoke_env_steps_per_arm": 3200,
+      "training_env_steps_per_run": 20000,
+      "maximum_experiment_wall_hours": 48,
+      "maximum_infrastructure_retries": 0
+    },
+    "resources": {
+      "training_processes": 1,
+      "cuda_assignment": {"sac": 0, "ppo": 0, "fpo": 0}
+    },
+    "sac": {"gpu": 0},
+    "ppo": {"gpu": 0},
+    "fpo": {"gpu": 0}
+  },
+  "jobs": [
+    {"key": "sac-s20261031", "arm": "sac", "learner_seed": 20261031},
+    {"key": "sac-s20261101", "arm": "sac", "learner_seed": 20261101},
+    {"key": "ppo-s20261031", "arm": "ppo", "learner_seed": 20261031},
+    {"key": "ppo-s20261101", "arm": "ppo", "learner_seed": 20261101},
+    {"key": "frozen-control", "arm": "frozen_control", "learner_seed": 20261031}
+  ],
+  "configuration_rule": "Deep-copy baseline_config and recursively merge config_overrides; set experiment_id to experiment_id+'-'+job.key, purpose to purpose, base_checkpoint and base_weight_sha256 from selection, runtime_env from egl, learner_seeds=[job.learner_seed], output_root=package_root+'/runs/'+job.key. Preserve all other baseline values verbatim, including reward, splits, capture and final evaluation. Save each resulting YAML under package_root+'/source/rl/configs/jobs/'+job.key+'.yaml' before freezing the source manifest.",
+  "execution_rule": "Each job runs its own isolated gate, then fresh main training, then final evaluation. Frozen control only evaluates. Gate failure blocks that job. Gate weights never initialize main training. No retries or silent budget extensions. Maximum 48 hours per cloud task. No training updates on final evaluation episodes."
+}

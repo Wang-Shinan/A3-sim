@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "a3": {
+      "raw": "datasets/a3-public-100",
+      "split": "configs/data/split.json",
+      "manifest": "data",
+      "view": "a3",
+      "expected_total_frames": 42681,
+      "expected_train_frames": 34124,
+      "source": "Eter0109/a3-front-close-left-100@8fdd8a7caf8275eba8be8a83b53a99176a084062"
+    },
+    "a3_medium": {
+      "raw": "datasets/a3-cookie-2x5-medium-advanced/medium/left8",
+      "split": "configs/data/split_medium_advanced.json",
+      "view": "a3_medium",
+      "expected_total_frames": 47294,
+      "expected_train_frames": 37824,
+      "source": "cos://example-bucket/datasets/a3-cookie-2x5-medium-advanced/medium/left8"
+    },
+    "a3_advanced": {
+      "raw": "datasets/a3-cookie-2x5-medium-advanced/advanced/left8",
+      "split": "configs/data/split_medium_advanced.json",
+      "view": "a3_advanced",
+      "expected_total_frames": 47243,
+      "expected_train_frames": 37800,
+      "source": "cos://example-bucket/datasets/a3-cookie-2x5-medium-advanced/advanced/left8"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "20/1",
+        "duration": "1.000000",
+        "nb_read_frames": "20"
+      }
+    ]
+  },
+  "frames": 20,
+  "sha256": "fc4fc2bbf3ff5bd71158f33af7f5b4cfb8ba171d496a974b766d6784ba2dc388",
+  "full_decode": true,
+  "time": 1792844377.5465221
+}

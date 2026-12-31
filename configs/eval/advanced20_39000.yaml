@@ -1,0 +1,9 @@
+# 2x5 advanced profile, 20 fresh scene seeds for the medium-advanced mix run.
+task: 2x5
+profile: advanced
+source_column: 1
+control_hz: 20
+max_steps: 1600
+success_hold_steps: 20
+compile: false
+seeds: [39000, 39001, 39002, 39003, 39004, 39005, 39006, 39007, 39008, 39009, 39010, 39011, 39012, 39013, 39014, 39015, 39016, 39017, 39018, 39019]

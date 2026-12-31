@@ -1,0 +1,10 @@
+{
+  "files": {
+    "model.safetensors": "07f17c8b5f60628e87f1243297fcfedaa49fe243265a65fb61fb27bcfa8c8aa1",
+    "ema.safetensors": "3b1723316294672e192279ebcfed30b86e6a57504a065a29b1c45726698a71f1",
+    "reki_inference.json": "66f232f581035cc8d2eaf2cc787ad1d756b1139ce60526ce1b3dab39d7dba438",
+    "reki_stats.safetensors": "5100319f3b5ac387944fbf4d42fe9b031184e8d40eecfe4398067e4ea70385ae",
+    "config.json": "8fe5deddbe629521ac0ee8ec99cd12708e3c41831ebf562ee0ae4f38fcf54b87",
+    "train_config.yaml": "f6490b4fc836f6ae5b23c08d7111165d4c28626f5be191576244c2a71c86da9b"
+  }
+}

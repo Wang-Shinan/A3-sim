@@ -1,0 +1,34 @@
+# Native optimizer updates, not microbatches. 2 x 4 accumulation = effective batch 8.
+training:
+  steps: 2000
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  num_workers: 4
+  seed: 20261023
+  history_k: 3
+  history_stride_s: 1.0
+  chunk_duration_s: 1.0
+  max_cameras: 3
+  image_size: 256
+  train_expert_only: true
+  train_vision_blocks: 0
+  flow_draws: 2
+  lr: 0.00003
+  min_lr: 0.000003
+  warmup_steps: 100
+  lr_schedule: cosine
+  gradient_checkpointing: true
+  ema_decay: 0.0
+  mirror_prob: 0.0
+  aug_random_scale: false
+  aug_random_crop: null
+  aug_color_jitter: 0.1
+  camera_dropout_prob: 0.0
+  state_dropout_prob: 0.0
+  use_speed_metadata: false
+  backbone_lr_scale: 1.0
+  video_backend: pyav
+  save_steps: 500
+  logging_steps: 5
+  save_optimizer_state: true
+  max_epochs_per_dataset: 100
